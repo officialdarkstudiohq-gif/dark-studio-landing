@@ -192,8 +192,7 @@ section { padding-block: 104px 0; }
 @media (prefers-reduced-motion: reduce) { .tools { scroll-behavior: auto; } }
 
 /* price */
-.plans { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; max-width: 1120px; margin: 0 auto; align-items: stretch; }
-@media (max-width: 900px) { .plans { grid-template-columns: 1fr; max-width: 560px; } }
+.plans { display: grid; grid-template-columns: minmax(0, 1fr); max-width: 440px; margin: 0 auto; }
 .plan { padding: 32px; display: flex; flex-direction: column; gap: 22px; box-shadow: 0 0 0 1px var(--line-strong), 0 30px 80px rgba(0,0,0,0.5); border-radius: 24px; }
 .plan h3 { font-size: 20px; text-align: center; }
 .plan .join, .plan .ghost { margin-top: auto; width: 100%; justify-content: center; text-align: center; white-space: nowrap; }
@@ -770,28 +769,6 @@ dialog.shotbox::backdrop { background: rgba(0,0,0,0.78); backdrop-filter: blur(6
           <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span>Fast renders, off your PC</span></li>
           </ul>
           <a class="join" href="https://www.skool.com/dark-academy-9467/about">Get started</a>
-        </div>
-        <div class="card plan">
-          <h3>Premium</h3>
-          <div class="amount"><b class="num">$110</b><span>a month</span></div>
-          <ul>
-          <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span>Everything in Dark Studio</span></li>
-          <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span>How YouTube Works, the full course</span></li>
-          <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span>My personal ideation system</span></li>
-          <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span>Pick ideas that are proven to work</span></li>
-          </ul>
-          <a class="ghost" href="https://www.skool.com/dark-academy-9467/about">Get Premium</a>
-        </div>
-        <div class="card plan">
-          <h3>1-on-1 Coaching</h3>
-          <div class="amount"><b class="num">$450</b><span>a month</span></div>
-          <ul>
-          <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span>Everything in Premium</span></li>
-          <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span>1-on-1 coaching with me</span></li>
-          <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span>A full audit of your channel</span></li>
-          <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span>Two 1-hour calls every month</span></li>
-          </ul>
-          <a class="ghost" href="https://www.skool.com/dark-academy-9467/about">Get coaching</a>
         </div>
       </div>
     </section>
