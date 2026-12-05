@@ -274,7 +274,7 @@ dialog.shotbox::backdrop { background: rgba(0,0,0,0.78); backdrop-filter: blur(6
 /* hero dot field: a ring of blue dashes that drifts behind the hero and follows the pointer */
 main { position: relative; }
 .dotfield { position: absolute; left: 0; right: 0; top: 0; height: 640px; pointer-events: none; z-index: 0; -webkit-mask-image: linear-gradient(#000 72%, transparent); mask-image: linear-gradient(#000 72%, transparent); }
-.dotfield canvas { display: block; width: 100%; height: 100%; }
+.dotfield canvas { display: block; width: 100%; height: 100%; filter: blur(2px); }
 .hero { position: relative; z-index: 1; }
 
 /* hero typing line */
