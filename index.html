@@ -271,6 +271,12 @@ dialog.shotbox::backdrop { background: rgba(0,0,0,0.78); backdrop-filter: blur(6
 .shotbox img { width: 100%; height: auto; display: block; }
 
 
+/* hero dot field: a ring of blue dashes that drifts behind the hero and follows the pointer */
+main { position: relative; }
+.dotfield { position: absolute; left: 0; right: 0; top: 0; height: 640px; pointer-events: none; z-index: 0; -webkit-mask-image: linear-gradient(#000 72%, transparent); mask-image: linear-gradient(#000 72%, transparent); }
+.dotfield canvas { display: block; width: 100%; height: 100%; }
+.hero { position: relative; z-index: 1; }
+
 /* hero typing line */
 .typer { margin-top: 26px; display: flex; flex-direction: column; align-items: center; gap: 30px; }
 .typeline { margin: 0; font-size: clamp(20px, 2.4vw, 30px); font-weight: 600; letter-spacing: -0.02em; color: var(--ink); display: flex; align-items: center; gap: 16px; flex-wrap: wrap; justify-content: center; }
@@ -483,6 +489,7 @@ dialog.shotbox::backdrop { background: rgba(0,0,0,0.78); backdrop-filter: blur(6
 </header>
 
 <main id="top">
+  <div class="dotfield" id="dotfield" aria-hidden="true"><canvas></canvas></div>
   <div class="wrap">
 
     <!-- HERO -->
@@ -797,6 +804,170 @@ dialog.shotbox::backdrop { background: rgba(0,0,0,0.78); backdrop-filter: blur(6
     <p>Dark Studio is an independent product, not affiliated with or endorsed by YouTube, Google or Anthropic. Results shown are the owner's own channels; what members get depends on their own work. 18 and over.</p>
   </div>
 </footer>
+
+<script>
+// Hero dot field. A field of small dots; a ring drifts across it and leans toward the pointer. Dots on the ring swell into
+// dashes pointing away from its centre and get nudged outward. Positions are in "field units": the field's height is
+// fixed in those units, so the look holds at any size.
+(function () {
+  var wrap = document.getElementById('dotfield'), hero = document.querySelector('.hero');
+  if (!wrap || !hero) return;
+  var canvas = wrap.querySelector('canvas'), ctx = canvas.getContext('2d');
+  if (!ctx) return;
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  var noise3 = (function () {
+    var grad = [[1,1,0],[-1,1,0],[1,-1,0],[-1,-1,0],[1,0,1],[-1,0,1],[1,0,-1],[-1,0,-1],[0,1,1],[0,-1,1],[0,1,-1],[0,-1,-1]];
+    var perm = new Uint8Array(512), p = new Uint8Array(256), seed = 1337, i;
+    for (i = 0; i < 256; i++) p[i] = i;
+    function rand() { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }
+    for (i = 255; i > 0; i--) { var j = Math.floor(rand() * (i + 1)), t = p[i]; p[i] = p[j]; p[j] = t; }
+    for (i = 0; i < 512; i++) perm[i] = p[i & 255];
+    var G3 = 1 / 6;
+    return function (x, y, z) {
+      var s = (x + y + z) / 3, i = Math.floor(x + s), j = Math.floor(y + s), k = Math.floor(z + s), t = (i + j + k) * G3;
+      var x0 = x - (i - t), y0 = y - (j - t), z0 = z - (k - t), i1, j1, k1, i2, j2, k2;
+      if (x0 >= y0) {
+        if (y0 >= z0) { i1 = 1; j1 = 0; k1 = 0; i2 = 1; j2 = 1; k2 = 0; }
+        else if (x0 >= z0) { i1 = 1; j1 = 0; k1 = 0; i2 = 1; j2 = 0; k2 = 1; }
+        else { i1 = 0; j1 = 0; k1 = 1; i2 = 1; j2 = 0; k2 = 1; }
+      } else {
+        if (y0 < z0) { i1 = 0; j1 = 0; k1 = 1; i2 = 0; j2 = 1; k2 = 1; }
+        else if (x0 < z0) { i1 = 0; j1 = 1; k1 = 0; i2 = 0; j2 = 1; k2 = 1; }
+        else { i1 = 0; j1 = 1; k1 = 0; i2 = 1; j2 = 1; k2 = 0; }
+      }
+      var c = [[x0, y0, z0, 0, 0, 0], [x0 - i1 + G3, y0 - j1 + G3, z0 - k1 + G3, i1, j1, k1],
+        [x0 - i2 + 2 * G3, y0 - j2 + 2 * G3, z0 - k2 + 2 * G3, i2, j2, k2], [x0 - 0.5, y0 - 0.5, z0 - 0.5, 1, 1, 1]];
+      var ii = i & 255, jj = j & 255, kk = k & 255, n = 0;
+      for (var q = 0; q < 4; q++) {
+        var e = c[q], f = 0.6 - e[0] * e[0] - e[1] * e[1] - e[2] * e[2];
+        if (f <= 0) continue;
+        var g = grad[perm[ii + e[3] + perm[jj + e[4] + perm[kk + e[5]]]] % 12];
+        f *= f; n += f * f * (g[0] * e[0] + g[1] * e[1] + g[2] * e[2]);
+      }
+      return 32 * n;
+    };
+  })();
+  function smooth(a, b, x) { var t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); }
+
+  var COLORS = [[113, 137, 255], [48, 116, 249], [0, 0, 0]];
+  var RING_WIDTH = 0.15, RING_FINE = 0.05, PUSH = 0.15, SPACING = 0.0187;
+  var FIELD_HEIGHT = 2 * 3.1 * Math.tan(20 * Math.PI / 180) / 5;   // the field's height in field units
+  var W = 0, H = 0, px = 1, dots = [];
+
+  // Dots at least SPACING apart (a quick Poisson-disc fill), only where the canvas can show them.
+  function fill(halfW, halfH) {
+    var r = SPACING, cell = r / Math.SQRT2, cols = Math.ceil(halfW * 2 / cell), rows = Math.ceil(halfH * 2 / cell);
+    var grid = new Int32Array(cols * rows).fill(-1), pts = [], active = [];
+    function put(x, y) { pts.push([x, y]); active.push(pts.length - 1); grid[Math.floor((y + halfH) / cell) * cols + Math.floor((x + halfW) / cell)] = pts.length - 1; }
+    put((Math.random() - 0.5) * halfW, (Math.random() - 0.5) * halfH);
+    while (active.length) {
+      var ai = Math.floor(Math.random() * active.length), ax = pts[active[ai]][0], ay = pts[active[ai]][1], found = false;
+      for (var k = 0; k < 20 && !found; k++) {
+        var a = Math.random() * Math.PI * 2, d = r * (1 + Math.random() * 0.2), x = ax + Math.cos(a) * d, y = ay + Math.sin(a) * d;
+        if (x < -halfW || x >= halfW || y < -halfH || y >= halfH) continue;
+        var gx = Math.floor((x + halfW) / cell), gy = Math.floor((y + halfH) / cell), ok = true;
+        for (var yy = Math.max(0, gy - 2); ok && yy <= Math.min(rows - 1, gy + 2); yy++)
+          for (var xx = Math.max(0, gx - 2); xx <= Math.min(cols - 1, gx + 2); xx++) {
+            var q = grid[yy * cols + xx];
+            if (q >= 0 && (pts[q][0] - x) * (pts[q][0] - x) + (pts[q][1] - y) * (pts[q][1] - y) < r * r) { ok = false; break; }
+          }
+        if (ok) { put(x, y); found = true; }
+      }
+      if (!found) active.splice(ai, 1);
+    }
+    return pts;
+  }
+
+  // The field covers the hero down to just past the top of the app window, and fades out there.
+  function layout() {
+    var win = hero.querySelector('.appwin'), top = wrap.parentNode.getBoundingClientRect().top;
+    var h = Math.round((win ? win.getBoundingClientRect().top : hero.getBoundingClientRect().bottom) - top + 140);
+    wrap.style.height = h + 'px';
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = wrap.clientWidth; H = h;
+    canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    px = Math.min(H * 0.85, W * 1.1) / FIELD_HEIGHT;   // pixels per field unit; narrow screens get a smaller ring
+    dots = fill(W / 2 / px + 0.05, H / 2 / px + 0.05).map(function (p) { return { x0: p[0], y0: p[1], ox: 0, oy: 0, scale: 0 }; });
+  }
+
+  // The pointer in field units from the field's centre; null when it is off the field.
+  var pointer = null;
+  window.addEventListener('pointermove', function (e) {
+    if (e.pointerType === 'touch') return;
+    var r = wrap.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
+    pointer = x < 0 || y < 0 || x > r.width || y > r.height ? null : { x: (x - r.width / 2) / px, y: -(y - r.height / 2) / px };
+  }, { passive: true });
+  document.addEventListener('pointerleave', function () { pointer = null; });
+
+  var ring = { x: 0, y: 0 }, last = 0, time = 0;
+  function draw(dt) {
+    time += dt;
+    var step = dt * 60;
+    var wx = noise3(time * 0.66, 94.2, 0), wy = noise3(time * 0.75, 21.0, 7);
+    var wantX = pointer ? pointer.x + wx * 0.1 : wx * 0.2, wantY = pointer ? pointer.y + wy * 0.1 : wy * 0.1;
+    var ease = 1 - Math.pow(1 - (pointer ? 0.02 : 0.01), step);
+    ring.x += (wantX - ring.x) * ease; ring.y += (wantY - ring.y) * ease;
+    var radius = 0.175 + Math.sin(time) * 0.03 + Math.cos(time * 3) * 0.02, slow = time * 0.25;
+    var maxLen = px * 0.012, settle = 1 - Math.pow(0.8, step), fade = Math.pow(0.8, step);
+    ctx.clearRect(0, 0, W, H);
+    ctx.lineCap = 'round';
+    for (var i = 0; i < dots.length; i++) {
+      var d = dots[i], dist = Math.hypot(d.x0 - ring.x, d.y0 - ring.y);
+      var dist1 = dist + noise3(d.x0 * 0.2 + 18.49, d.y0 * 0.2 + 72.97, slow * 0.5) * 0.005;
+      // How big the dot wants to be: a soft ring, a sharp ring on top, a faint inner disc, and noise everywhere.
+      var t = Math.max(0, smooth(radius - RING_WIDTH * 2, radius, dist) - smooth(radius, radius + RING_WIDTH, dist1));
+      var sharp = Math.max(0, smooth(radius - RING_FINE * 2, radius, dist) - smooth(radius, radius + RING_FINE, dist1));
+      var inner = smooth(radius + RING_FINE, radius, dist);
+      t = t * t; sharp = sharp * sharp * sharp;
+      t += sharp * 3 + inner * 0.4 + noise3(d.x0 * 30 + 11.49, d.y0 * 30 + 12.97, slow * 0.5) * inner * 0.5;
+      var b = (noise3(d.x0 * 2 + 18.49, d.y0 * 2 + 72.97, slow * 0.5) + 1.5) * 0.5; t += b * b * 0.6;
+      // Gentle drift, finer jitter, and a slow wave that grows away from the ring.
+      var away = Math.min(1, dist);
+      var dx = noise3(d.x0 * 4 + 88.49, d.y0 * 4 + 32.44, slow * 0.35) * 0.03 + noise3(d.x0 * 20 + 18.49, d.y0 * 20 + 72.97, slow * 0.5) * 0.005 + Math.sin(d.x0 * 20 + slow * 4) * 0.02 * away;
+      var dy = noise3(d.x0 * 4 + 50.9, d.y0 * 4 + 120.95, slow * 0.35) * 0.03 + noise3(d.x0 * 20 + 50.9, d.y0 * 20 + 120.95, slow * 0.5) * 0.005 + Math.cos(d.y0 * 20 + slow * 3) * 0.02 * away;
+      // Dots on the sharp ring get pushed out from its centre; the push eases back when the ring moves on.
+      var push = Math.pow(sharp, 0.75) * PUSH;
+      d.ox = d.ox * fade - (ring.x - (d.x0 + dx)) * push * step;
+      d.oy = d.oy * fade - (ring.y - (d.y0 + dy)) * push * step;
+      d.scale += (t - d.scale) * settle;
+      var alpha = smooth(0.1, 0.2, d.scale);
+      if (alpha < 0.01) continue;
+      var fx = d.x0 + dx + d.ox * 0.25, fy = d.y0 + dy + d.oy * 0.25, sx = W / 2 + fx * px, sy = H / 2 - fy * px;
+      var len = maxLen * Math.pow(d.scale / 5, 0.7);
+      if (sx < -len || sy < -len || sx > W + len || sy > H + len) continue;
+      // Colour from a slow noise field across the three colours.
+      var nc = (noise3(fx * 3.5 + 74.66, fy * 3.5 + 91.56, time * 0.4) + 1) * 0.5, pr = smooth(0.05, 0.9, nc * nc), c0, c1, m;
+      if (pr < 0.8) { c0 = COLORS[0]; c1 = COLORS[1]; m = pr / 0.8; } else { c0 = COLORS[1]; c1 = COLORS[2]; m = (pr - 0.8) / 0.2; }
+      // A dash pointing away from the ring's centre, turned a little by noise.
+      var ang = Math.atan2(fy - ring.y, fx - ring.x) + noise3(fx * 10 + 18.49, fy * 10 + 72.97, time * 0.85) * 0.5;
+      var half = len * 0.28, ca = Math.cos(ang) * half, sa = -Math.sin(ang) * half;
+      ctx.strokeStyle = 'rgba(' + ((c0[0] + (c1[0] - c0[0]) * m) | 0) + ',' + ((c0[1] + (c1[1] - c0[1]) * m) | 0) + ',' + ((c0[2] + (c1[2] - c0[2]) * m) | 0) + ',' + alpha + ')';
+      ctx.lineWidth = Math.max(0.9, len * 0.44);
+      ctx.beginPath(); ctx.moveTo(sx - ca, sy - sa); ctx.lineTo(sx + ca, sy + sa); ctx.stroke();
+    }
+  }
+
+  // Runs only while the hero is on screen. With reduced motion it settles once and stays still.
+  var visible = true, running = false;
+  function frame(now) {
+    if (!visible) { running = false; return; }
+    draw(last ? Math.min(0.05, (now - last) / 1000) : 1 / 60); last = now;
+    requestAnimationFrame(frame);
+  }
+  function start() { if (!running && visible && !reduce) { running = true; last = 0; requestAnimationFrame(frame); } }
+  function still() { for (var i = 0; i < 90; i++) draw(1 / 60); }
+  layout();
+  if (reduce) still(); else start();
+  var resizeTimer = null;
+  window.addEventListener('resize', function () {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(function () { layout(); if (reduce) still(); }, 150);
+  });
+  if ('IntersectionObserver' in window) new IntersectionObserver(function (e) { visible = e[0].isIntersecting; start(); }).observe(wrap);
+})();
+</script>
 
 <script>
 (function () {
