@@ -366,74 +366,82 @@ main { position: relative; }
 .tw-title em { font-family: var(--serif); font-style: italic; font-weight: 400; }
 .st-line { min-height: 4.35em; }
 
-/* hero editor */
-.appwin { max-width: 1120px; font-size: 11.5px; }
-.ed-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 12px; border-bottom: 1px solid var(--line); }
-.ed-steps { display: flex; gap: 4px; flex-wrap: wrap; }
-.ed-step { padding: 3px 9px; border-radius: 999px; color: var(--ink-3); background: rgba(255,255,255,0.03); }
-.ed-step.d { color: var(--ink-2); }
-.ed-step.d::before { content: "\2713\00a0"; color: var(--green); }
-.ed-step.c { background: var(--ink); color: #000; font-weight: 600; }
-.ed-status { display: flex; align-items: center; gap: 8px; color: var(--ink-2); white-space: nowrap; }
-.ed-btn { padding: 3px 10px; border-radius: 8px; box-shadow: inset 0 0 0 1px var(--line-strong); color: var(--ink); }
-.ed-spin { width: 10px; height: 10px; border-radius: 50%; border: 1.6px solid rgba(255,255,255,0.18); border-top-color: var(--ink); animation: spin 0.9s linear infinite; display: inline-block; flex: none; }
-.ed-body { display: grid; grid-template-columns: 124px minmax(0, 1fr) 230px; min-height: 0; }
-.ed-side { padding: 10px 8px; border-right: 1px solid var(--line); display: flex; flex-direction: column; gap: 2px; }
-.ed-side .as { display: flex; align-items: center; gap: 7px; white-space: nowrap; }
-.ed-av { width: 13px; height: 13px; border-radius: 50%; background: linear-gradient(135deg, #ff6b6b, #ffb340); flex: none; }
-.ed-left { border-right: 1px solid var(--line); padding: 10px; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
-.ed-prog { display: flex; justify-content: space-between; color: var(--ink-2); }
-.ed-prog b { color: var(--ink); }
-.ed-bar { display: flex; gap: 3px; }
-.ed-bar i { flex: 1; height: 3px; border-radius: 2px; background: var(--ink-2); }
-.ed-bar i.half { background: linear-gradient(90deg, var(--ink) 50%, rgba(255,255,255,0.12) 50%); }
-.ed-bar i.off { background: rgba(255,255,255,0.12); }
-.ed-todo { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 5px; }
-.ed-todo li { display: flex; align-items: center; gap: 7px; color: var(--ink-3); }
-.ed-todo li.d { color: var(--ink-2); }
-.ed-todo li.d svg { color: var(--green); flex: none; }
-.ed-todo li.w { color: var(--ink); font-weight: 600; }
-.ed-dot { width: 9px; height: 9px; border-radius: 50%; box-shadow: inset 0 0 0 1.4px rgba(255,255,255,0.2); flex: none; }
-.ed-shots { margin-top: 4px; border-top: 1px solid var(--line); padding-top: 8px; display: flex; flex-direction: column; gap: 6px; }
-.ed-shot { display: grid; grid-template-columns: 12px 46px minmax(0, 1fr); gap: 6px; align-items: center; padding: 4px; border-radius: 8px; }
-.ed-shot.on { background: var(--raise-2); }
-.ed-shot img { width: 46px; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 4px; }
-.ed-shot b { display: block; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.ed-shot span { color: var(--ink-3); font-size: 10.5px; }
-.ed-n { color: var(--ink-3); font-size: 10.5px; }
-.ed-main { padding: 10px; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
-.ed-transport { display: flex; align-items: center; gap: 10px; color: var(--ink-2); }
-.ed-transport b { color: var(--ink); font-family: var(--mono); font-weight: 500; }
-.ed-ctl { color: var(--ink); font-size: 11px; }
-.ed-dim { color: var(--ink-3); }
-.ed-speed { margin-left: auto; display: flex; gap: 2px; }
-.ed-speed i { font-style: normal; padding: 2px 6px; border-radius: 6px; color: var(--ink-3); }
-.ed-speed i.on { background: var(--raise-2); color: var(--ink); }
-.ed-tl { position: relative; border-top: 1px solid var(--line); padding-top: 6px; display: flex; flex-direction: column; gap: 5px; }
-.ed-ruler { display: flex; justify-content: space-between; padding-left: 52px; color: var(--ink-3); font-family: var(--mono); font-size: 10px; }
-.ed-track { display: grid; grid-template-columns: 48px minmax(0, 1fr); gap: 4px; align-items: center; height: 20px; }
-.ed-track em { font-style: normal; color: var(--ink-3); font-size: 10.5px; }
-.ed-blocks { display: flex; gap: 2px; height: 100%; }
-.ed-blocks i { font-style: normal; background: #26262b; border-radius: 3px; font-size: 9.5px; color: var(--ink-2); padding-left: 3px; display: flex; align-items: center; overflow: hidden; }
-.ed-wave { display: flex; gap: 2px; align-items: center; height: 20px; }
-.ed-wave b { flex: 1; background: rgba(245,245,247,0.45); border-radius: 1px; }
-.ed-lane { position: relative; height: 100%; background: rgba(255,255,255,0.03); border-radius: 3px; }
-.ed-lane i { position: absolute; top: 3px; bottom: 3px; border-radius: 3px; background: rgba(255,179,64,0.55); }
-.ed-lane i.mus { background: rgba(10,132,255,0.45); }
-.ed-head { position: absolute; top: 0; bottom: 0; left: calc(52px + 18%); width: 1.5px; background: var(--ink); }
-.ed-chat { border-left: 1px solid var(--line); padding: 10px; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
-.ed-chat-h { display: flex; align-items: center; gap: 6px; }
-.ed-chat-h img { width: 12px; height: auto; }
-.ed-chat-h span { margin-left: auto; padding: 2px 8px; border-radius: 6px; background: var(--raise-2); color: var(--ink-2); }
-.ed-card { padding: 8px; border-radius: 10px; background: var(--raise-1); box-shadow: 0 0 0 1px var(--line); display: flex; flex-direction: column; gap: 4px; color: var(--ink-2); }
-.ed-card b { color: var(--ink); display: flex; align-items: center; gap: 6px; }
-.ed-pbar { display: block; height: 3px; border-radius: 2px; background: rgba(255,255,255,0.1); margin-top: 2px; }
-.ed-pbar i { display: block; height: 100%; width: 64%; border-radius: 2px; background: var(--ink); }
-.ed-chips { display: flex; flex-direction: column; gap: 4px; margin-top: auto; }
-.ed-chips span { padding: 4px 7px; border-radius: 7px; box-shadow: inset 0 0 0 1px var(--line); color: var(--ink-2); font-size: 10.5px; }
-.ed-input { padding: 8px; border-radius: 10px; box-shadow: inset 0 0 0 1px var(--line-strong); color: var(--ink-3); min-height: 44px; }
-@media (max-width: 1000px) { .ed-body { grid-template-columns: 110px minmax(0, 1fr) 190px; } .ed-left { display: none; } }
-@media (max-width: 720px) { .ed-body { grid-template-columns: minmax(0, 1fr); } .ed-side, .ed-chat, .ed-status, .ed-hide { display: none; } }
+/* hero editor: the app's Edit screen, drawn small */
+.appwin { max-width: 1120px; font-size: 11.5px; line-height: 1.4; background: #191919; }
+.aw-body { display: grid; grid-template-columns: 168px minmax(0, 1fr) 232px; text-align: left; }
+.aw-side { background: #141414; border-right: 1px solid var(--line); padding: 10px 8px; display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+.aw-search { display: flex; align-items: center; gap: 6px; padding: 5px 8px; margin-bottom: 6px; border-radius: 8px; background: #202020; box-shadow: inset 0 0 0 1px var(--line); color: var(--ink-3); }
+.aw-search span { flex: 1; }
+.aw-side kbd { font: inherit; font-size: 9.5px; padding: 0 5px; border-radius: 5px; box-shadow: inset 0 0 0 1px var(--line); color: var(--ink-3); }
+.aw-nav { display: flex; align-items: center; gap: 8px; padding: 5px 8px; border-radius: 7px; color: var(--ink-2); white-space: nowrap; }
+.aw-nav svg { flex: none; }
+.aw-sep { height: 1px; background: var(--line); margin: 8px 4px; }
+.aw-group { display: flex; align-items: center; justify-content: space-between; padding: 2px 8px 4px; font-size: 9.5px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-3); }
+.aw-vids { margin-left: 14px; padding-left: 6px; border-left: 1px solid var(--line); display: flex; flex-direction: column; gap: 1px; }
+.aw-vids div { padding: 5px 8px; border-radius: 7px; color: var(--ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.aw-vids .on { background: #272727; color: var(--ink); }
+.aw-fill { flex: 1; min-height: 14px; }
+.aw-new { display: flex; align-items: center; gap: 8px; padding: 6px 8px; margin-bottom: 4px; border-radius: 8px; background: #202020; box-shadow: inset 0 0 0 1px var(--line); color: var(--ink); }
+.aw-new kbd { margin-left: auto; }
+.aw-claude { margin-top: 6px; padding: 7px 9px; border-radius: 9px; background: #202020; box-shadow: inset 0 0 0 1px var(--line); display: flex; flex-direction: column; }
+.aw-claude b { font-weight: 500; display: flex; align-items: center; gap: 6px; }
+.aw-claude b i { width: 6px; height: 6px; border-radius: 50%; background: var(--green); }
+.aw-claude span { color: var(--ink-3); font-size: 10.5px; padding-left: 12px; }
+.aw-main { padding: 12px 14px; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.aw-head { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.aw-head img { width: 48px; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 5px; flex: none; }
+.aw-title { min-width: 0; flex: 1; display: flex; flex-direction: column; }
+.aw-title span { color: var(--ink-3); font-size: 10.5px; display: flex; align-items: center; gap: 5px; }
+.aw-title b { font-size: 13px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.aw-steps { display: flex; align-items: center; gap: 5px; flex: none; }
+.aw-steps i { font-style: normal; width: 18px; height: 18px; border-radius: 50%; display: grid; place-items: center; font-size: 10px; color: var(--ink-2); box-shadow: inset 0 0 0 1px var(--line-strong); }
+.aw-steps i.d { background: #d9d9de; color: #111; box-shadow: none; }
+.aw-steps em { width: 8px; height: 1px; background: var(--line-strong); }
+.aw-steps .c { display: flex; align-items: center; gap: 6px; padding: 2px 10px 2px 3px; border-radius: 999px; box-shadow: inset 0 0 0 1px var(--line-strong); font-weight: 600; }
+.aw-steps .c i { color: var(--ink); box-shadow: inset 0 0 0 1px rgba(255,255,255,0.4); }
+.aw-transport { display: flex; align-items: center; gap: 10px; color: var(--ink-2); }
+.aw-transport b { color: var(--ink); font-family: var(--mono); font-weight: 500; }
+.aw-transport > span { color: var(--ink-3); font-family: var(--mono); }
+.aw-right { margin-left: auto; display: flex; align-items: center; gap: 9px; color: var(--ink-2); }
+.aw-zoom { display: flex; align-items: center; gap: 9px; }
+.aw-zoom em { font-style: normal; color: var(--ink); }
+.aw-gear, .aw-export { display: inline-flex; align-items: center; gap: 5px; padding: 3px 7px; border-radius: 7px; box-shadow: inset 0 0 0 1px var(--line-strong); color: var(--ink); }
+.aw-tl { border-top: 1px solid var(--line); padding-top: 8px; }
+.aw-tlh { display: flex; align-items: center; gap: 10px; color: var(--ink-3); margin-bottom: 6px; }
+.aw-tlh b { flex: 1; font-size: 9.5px; letter-spacing: 0.06em; text-transform: uppercase; font-weight: 500; }
+.aw-grid { display: grid; grid-template-columns: 86px minmax(0, 1fr); }
+.aw-lab, .aw-lane { height: 22px; }
+.aw-ruler-pad, .aw-ruler { height: 16px; }
+.aw-lab { display: flex; align-items: center; gap: 6px; color: var(--ink-3); font-size: 10.5px; white-space: nowrap; }
+.aw-lanes { position: relative; min-width: 0; overflow: hidden; }
+.aw-ruler { position: relative; color: var(--ink-3); font-family: var(--mono); font-size: 9.5px; }
+.aw-ruler span { position: absolute; top: 0; padding-left: 3px; border-left: 1px solid var(--line-strong); line-height: 12px; }
+.aw-lane { position: relative; box-shadow: inset 0 -1px 0 rgba(255,255,255,0.05); }
+.aw-lane > i { position: absolute; top: 3px; bottom: 3px; border-radius: 5px; padding: 0 6px; font-style: normal; font-size: 10px; line-height: 16px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--ink-2); }
+.aw-lane > .aw-shot { background: rgba(255,255,255,0.075); }
+.aw-lane > .aw-line { background: rgba(255,255,255,0.055); }
+.aw-lane > .aw-mus { background: rgba(160,130,255,0.16); }
+.aw-lane > .aw-sfx { background: #a082ff; }
+.aw-lane > .aw-cue { top: 4px; padding: 0; display: flex; align-items: center; gap: 2px; color: #f5a623; overflow: visible; font-size: 9.5px; }
+.aw-cue span { color: var(--ink-3); }
+.aw-wave { display: flex; align-items: center; gap: 1px; }
+.aw-wave b { flex: 1; background: rgba(245,245,247,0.4); border-radius: 1px; }
+.aw-head-line { position: absolute; top: 0; bottom: 0; left: 18.5%; width: 1.5px; background: var(--ink); }
+.aw-chat { background: #141414; border-left: 1px solid var(--line); padding: 10px; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.aw-chath { display: flex; align-items: center; justify-content: space-between; color: var(--ink-3); }
+.aw-chath b { color: var(--ink); font-weight: 600; font-size: 12.5px; }
+.aw-msgs { flex: 1; display: flex; flex-direction: column; justify-content: flex-end; gap: 10px; color: var(--ink); }
+.aw-msgs p { margin: 0; line-height: 1.5; }
+.aw-me { align-self: flex-end; max-width: 85%; padding: 7px 10px; border-radius: 12px; background: #272727; }
+.aw-work { display: flex; align-items: center; gap: 7px; color: var(--ink-2); }
+.aw-work i { width: 6px; height: 6px; border-radius: 50%; background: var(--ink); animation: aw-breathe 1.6s ease-in-out infinite; }
+.aw-work span { margin-left: auto; font-family: var(--mono); color: var(--ink-3); }
+@keyframes aw-breathe { 50% { opacity: 0.3; } }
+.aw-input { display: flex; align-items: center; justify-content: space-between; padding: 8px 8px 8px 10px; border-radius: 12px; background: #202020; box-shadow: inset 0 0 0 1px var(--line); color: var(--ink-3); }
+.aw-input i { width: 22px; height: 22px; border-radius: 7px; display: grid; place-items: center; background: var(--ink); color: #111; }
+@media (max-width: 1000px) { .aw-body { grid-template-columns: 138px minmax(0, 1fr) 196px; } .aw-zoom { display: none; } }
+@media (max-width: 720px) { .aw-body { grid-template-columns: minmax(0, 1fr); } .aw-side, .aw-chat, .aw-right, .aw-head img, .aw-steps > i, .aw-steps em { display: none; } .aw-grid { grid-template-columns: 70px minmax(0, 1fr); } }
+@media (prefers-reduced-motion: reduce) { .aw-work i { animation: none; } }
 
 .tool { position: relative; overflow: hidden; }
 .tool .logo.o4c img { width: 24px; height: auto; display: block; }
@@ -444,16 +452,6 @@ main { position: relative; }
 .peek img { width: 100%; height: auto; display: block; }
 .peek b { display: block; padding: 10px 14px; font-size: 13px; font-weight: 600; border-bottom: 1px solid var(--line); }
 @media (prefers-reduced-motion: reduce) { .tool.holding .hold { transition: none; } .peek { transition: none; } }
-.ed-plan { display: flex; flex-direction: column; gap: 8px; min-width: 0; flex: 1; }
-.ed-plan + .ed-input { margin-top: auto; }
-.ed-top { display: block; padding: 12px 16px 10px; }
-.ed-track2 { position: relative; display: flex; justify-content: space-between; }
-.ed-track2::before { content: ""; position: absolute; left: 4%; right: 4%; top: 13px; height: 1px; background: rgba(255,255,255,0.12); }
-.ed-st { position: relative; display: flex; flex-direction: column; align-items: center; gap: 6px; color: var(--ink-2); font-size: 11px; min-width: 0; }
-.ed-st i { font-style: normal; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; background: #161618; box-shadow: inset 0 0 0 1px rgba(255,255,255,0.14); color: var(--ink-2); font-size: 11px; font-weight: 600; }
-.ed-st.c { color: var(--ink); font-weight: 600; }
-.ed-st.c i { background: #1c1c1f; box-shadow: inset 0 0 0 1px rgba(255,255,255,0.3), 0 0 0 3px #0c0c0e, 0 0 0 4.5px rgba(255,255,255,0.75); color: var(--ink); }
-@media (max-width: 720px) { .ed-st { font-size: 0; gap: 0; } .ed-st i { font-size: 10px; } }
 .tw-shot { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .tw-live { z-index: 1; box-shadow: 0 2px 8px rgba(0,0,0,0.4); }
 .tw-time { z-index: 1; }
@@ -505,38 +503,12 @@ main { position: relative; }
       </div>
       <p class="safe">Your first payment back within 7 days if it's not for you. Cancel anytime.</p>
 
-      <div class="appwin" role="img" aria-label="The Dark Studio editor: steps from Plan to Upload across the top, the video with its timeline in the middle, and the Dark Studio chat with its to-do list and shots on the right">
+      <div class="appwin" role="img" aria-label="The Dark Studio editor: the sidebar with your channel's videos, the video with its timeline in the middle, and the chat with Claude on the right">
         <div class="appbar"><i></i><i></i><i></i><span class="appbrand"><img src="assets/logo-d.png" alt="" width="12" height="14">Dark Studio</span></div>
-        <div class="ed-top"><div class="ed-track2"><span class="ed-st "><i><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></svg></i>Overview</span><span class="ed-st "><i>1</i>Plan</span><span class="ed-st "><i>2</i>Research</span><span class="ed-st "><i>3</i>Script</span><span class="ed-st "><i>4</i>Voiceover</span><span class="ed-st c"><i>5</i>Edit</span><span class="ed-st "><i>6</i>Thumbnail</span><span class="ed-st "><i>7</i>Upload</span></div></div>
-        <div class="ed-body">
-          <div class="ed-side">
-            <div class="as on"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Home</div><div class="as"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><rect x="3" y="4" width="5" height="16" rx="1"/><rect x="10" y="4" width="5" height="10" rx="1"/><rect x="17" y="4" width="4" height="13" rx="1"/></svg>Workflow</div><div class="as"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M12 3l2.5 6.5L21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5z"/></svg>Styles</div><div class="as"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M4 6l8-3 8 3-8 3z"/><path d="M4 12l8 3 8-3"/><path d="M4 18l8 3 8-3"/></svg>Library</div>
-            <div class="asg">Channels</div><div class="as"><span class="ed-av"></span>Your channel</div>
-          </div>
-          <div class="ed-main">
-            <div class="preview">
-              <video autoplay muted loop playsinline preload="none" poster="assets/poster-clip-hero-sequence.webp"><source src="assets/web-clip-hero-sequence.mp4" type="video/mp4"></video>
-            </div>
-            <div class="ed-transport"><span class="ed-ctl">&#9198;</span><span class="ed-ctl">&#10074;&#10074;</span><span class="ed-ctl">&#9197;</span><b>0:04.62</b><span class="ed-dim">/ 12:40</span><span class="ed-dim ed-hide">Shot 2 · One runner that</span><span class="ed-speed"><i>0.5×</i><i class="on">1×</i><i>1.5×</i><i>2×</i></span></div>
-            <div class="ed-tl">
-              <div class="ed-ruler"><span>0:00</span><span>0:05</span><span>0:10</span><span>0:15</span><span>0:20</span><span>0:25</span></div>
-              <div class="ed-track"><em>Picture</em><div class="ed-blocks"><i style="flex:3">1</i><i style="flex:2">2</i><i style="flex:4">3</i><i style="flex:2">4</i><i style="flex:3">5</i><i style="flex:2">6</i><i style="flex:2">7</i><i style="flex:3">8</i><i style="flex:2">9</i><i style="flex:4">10</i><i style="flex:2">11</i><i style="flex:3">12</i><i style="flex:2">13</i><i style="flex:2">14</i></div></div>
-              <div class="ed-track"><em>Voice</em><div class="ed-wave"><b style="height:30%"></b><b style="height:55%"></b><b style="height:40%"></b><b style="height:70%"></b><b style="height:45%"></b><b style="height:80%"></b><b style="height:35%"></b><b style="height:60%"></b><b style="height:50%"></b><b style="height:75%"></b><b style="height:40%"></b><b style="height:65%"></b><b style="height:30%"></b><b style="height:55%"></b><b style="height:45%"></b><b style="height:85%"></b><b style="height:40%"></b><b style="height:60%"></b><b style="height:35%"></b><b style="height:70%"></b><b style="height:50%"></b><b style="height:40%"></b><b style="height:65%"></b><b style="height:30%"></b><b style="height:55%"></b><b style="height:75%"></b><b style="height:45%"></b><b style="height:60%"></b><b style="height:40%"></b><b style="height:70%"></b><b style="height:35%"></b><b style="height:50%"></b><b style="height:80%"></b><b style="height:45%"></b><b style="height:60%"></b><b style="height:30%"></b><b style="height:55%"></b><b style="height:70%"></b><b style="height:40%"></b><b style="height:65%"></b></div></div>
-              <div class="ed-track"><em>Effects</em><div class="ed-lane"><i style="left:8%;width:6%"></i><i style="left:31%;width:4%"></i><i style="left:52%;width:7%"></i><i style="left:78%;width:5%"></i></div></div>
-              <div class="ed-track"><em>Music</em><div class="ed-lane"><i class="mus" style="left:0;width:62%"></i><i class="mus" style="left:63%;width:37%"></i></div></div>
-              <span class="ed-head"></span>
-            </div>
-          </div>
-          <div class="ed-chat">
-            <div class="ed-chat-h"><img src="assets/logo-d.png" alt="" width="12" height="14"><b>Dark Studio</b><span>Chat</span></div>
-            <div class="ed-plan">            <div class="ed-prog"><span>Edit · next: Sound design</span><b>5/8</b></div>
-            <div class="ed-bar"><i></i><i></i><i></i><i></i><i class="half"></i><i class="off"></i><i class="off"></i><i class="off"></i></div>
-            <ul class="ed-todo"><li class="d"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>Script written</li><li class="d"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>Voiceover added</li><li class="d"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>Words timed</li><li class="d"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>Scenes built</li><li class="w"><i class="ed-spin"></i>Camera moves</li><li class=""><i class="ed-dot"></i>Sound design</li><li class=""><i class="ed-dot"></i>Final check</li><li class=""><i class="ed-dot"></i>Video exported</li></ul>
-            <div class="ed-shots"><div class="ed-shot"><span class="ed-n">1</span><img src="assets/poster-clip-fmg-intro-full.webp" alt=""><div><b>Hundreds of mobile games...</b><span>0:00.0</span></div></div><div class="ed-shot on"><span class="ed-n">2</span><img src="assets/poster-clip-fmg-subway-surfers.webp" alt=""><div><b>One runner that...</b><span>0:05.2</span></div></div><div class="ed-shot"><span class="ed-n">3</span><img src="assets/poster-clip-mascot.webp" alt=""><div><b>The biggest favor...</b><span>0:09.8</span></div></div></div>
-          
-            </div>
-            <div class="ed-input">Describe a change, or click something in the video first...</div>
-          </div>
+        <div class="aw-body">
+          <div class="aw-side"><div class="aw-search"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><span>Search</span><kbd>Ctrl K</kbd></div><div class="aw-nav"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Home</div><div class="aw-nav"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg>Ideation</div><div class="aw-nav"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="5" height="16" rx="1"/><rect x="10" y="4" width="5" height="10" rx="1"/><rect x="17" y="4" width="4" height="13" rx="1"/></svg>Workflow</div><div class="aw-nav"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2z"/></svg>Styles</div><div class="aw-nav"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></svg>Library</div><div class="aw-sep"></div><div class="aw-group">Channels<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></div><div class="aw-nav"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>Your channel</div><div class="aw-vids"><div>What Happened To EVERY Forgotten Mobile Game</div><div class="on">What Happened To EVERY Mobile Game Ripoff?</div><div>The Most Disturbing Mobile Games Ever Made</div></div><div class="aw-fill"></div><div class="aw-new"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>New video<kbd>Ctrl N</kbd></div><div class="aw-nav"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg>Settings</div><div class="aw-nav"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6M12 17h.01"/></svg>Ask a question</div><div class="aw-claude"><b><i></i>Claude connected</b><span>Max plan</span></div></div>
+          <div class="aw-main"><div class="aw-head"><img src="assets/poster-clip-fmg-intro-full.webp" alt=""><div class="aw-title"><span>Your channel · Mobile Games <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="12" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="19" cy="12" r="1.2"/></svg></span><b>What Happened To EVERY Mobile Game Ripoff?</b></div><div class="aw-steps"><i class="d"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg></i><em></em><i class="d"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg></i><em></em><span class="c"><i>3</i>Edit</span><em></em><i>4</i></div></div><div class="preview"><video autoplay muted loop playsinline preload="none" poster="assets/poster-clip-hero-sequence.webp"><source src="assets/web-clip-hero-sequence.mp4" type="video/mp4"></video></div><div class="aw-transport"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5v14M15 5v14"/></svg><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg><b>0:04.6</b><span>/ 12:40</span><span class="aw-right"><span class="aw-zoom"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/></svg><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/></svg><em>1×</em><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span><span class="aw-gear"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg></span><span class="aw-export"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3"/></svg>Export</span></span></div><div class="aw-tl"><div class="aw-tlh"><b>Timeline</b><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/></svg><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></div><div class="aw-grid"><div class="aw-labels"><div class="aw-ruler-pad"></div><div class="aw-lab"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3"/></svg>Shots</div><div class="aw-lab"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>Narration</div><div class="aw-lab"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>Cues</div><div class="aw-lab"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/></svg>Audio</div><div class="aw-lab"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg>Music</div><div class="aw-lab"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2z"/></svg>Sound effects</div></div><div class="aw-lanes"><div class="aw-ruler"><span style="left:0.00%">0:00</span><span style="left:20.00%">0:05</span><span style="left:40.00%">0:10</span><span style="left:60.00%">0:15</span><span style="left:80.00%">0:20</span></div><div class="aw-lane"><i class="aw-shot" style="left:0.00%;width:calc(9.60% - 3px)">Hundreds of mobile games</i><i class="aw-shot" style="left:9.60%;width:calc(11.20% - 3px)">The App Store, 2014</i><i class="aw-shot" style="left:20.80%;width:calc(18.40% - 3px)">One runner that</i><i class="aw-shot" style="left:39.20%;width:calc(11.20% - 3px)">Copied by everyone</i><i class="aw-shot" style="left:50.40%;width:calc(15.20% - 3px)">The biggest favor</i><i class="aw-shot" style="left:65.60%;width:calc(10.40% - 3px)">Clone after clone</i><i class="aw-shot" style="left:76.00%;width:calc(15.20% - 3px)">Where are they now</i><i class="aw-shot" style="left:91.20%;width:calc(8.80% - 3px)">Gone</i></div><div class="aw-lane"><i class="aw-line" style="left:0.80%;width:calc(8.40% - 3px)">Hundreds of mobile games</i><i class="aw-line" style="left:10.00%;width:calc(10.00% - 3px)">all copied one game</i><i class="aw-line" style="left:21.20%;width:calc(17.20% - 3px)">One runner that took over phones</i><i class="aw-line" style="left:39.60%;width:calc(10.00% - 3px)">and everyone wanted a piece</i><i class="aw-line" style="left:50.80%;width:calc(14.00% - 3px)">The biggest favor it did</i><i class="aw-line" style="left:66.00%;width:calc(9.20% - 3px)">was the clones</i><i class="aw-line" style="left:76.40%;width:calc(14.00% - 3px)">So where are they now?</i><i class="aw-line" style="left:91.60%;width:calc(8.40% - 3px)">Most are gone</i></div><div class="aw-lane"><i class="aw-cue" style="left:0.80%"><svg width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg><span>Hundreds</span></i><i class="aw-cue" style="left:10.00%"><svg width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg><span>copied</span></i><i class="aw-cue" style="left:21.20%"><svg width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg><span>runner</span></i><i class="aw-cue" style="left:30.80%"><svg width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg><span>phones</span></i><i class="aw-cue" style="left:39.60%"><svg width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg><span>everyone</span></i><i class="aw-cue" style="left:50.80%"><svg width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg><span>biggest</span></i><i class="aw-cue" style="left:66.00%"><svg width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg><span>clones</span></i><i class="aw-cue" style="left:76.40%"><svg width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg><span>where</span></i><i class="aw-cue" style="left:91.60%"><svg width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg><span>gone</span></i></div><div class="aw-lane aw-wave"><b style="height:18%"></b><b style="height:33%"></b><b style="height:57%"></b><b style="height:54%"></b><b style="height:73%"></b><b style="height:66%"></b><b style="height:50%"></b><b style="height:46%"></b><b style="height:25%"></b><b style="height:27%"></b><b style="height:39%"></b><b style="height:51%"></b><b style="height:67%"></b><b style="height:82%"></b><b style="height:55%"></b><b style="height:48%"></b><b style="height:38%"></b><b style="height:18%"></b><b style="height:38%"></b><b style="height:52%"></b><b style="height:80%"></b><b style="height:57%"></b><b style="height:80%"></b><b style="height:55%"></b><b style="height:40%"></b><b style="height:25%"></b><b style="height:27%"></b><b style="height:52%"></b><b style="height:53%"></b><b style="height:72%"></b><b style="height:76%"></b><b style="height:62%"></b><b style="height:55%"></b><b style="height:32%"></b><b style="height:18%"></b><b style="height:34%"></b><b style="height:59%"></b><b style="height:64%"></b><b style="height:66%"></b><b style="height:72%"></b><b style="height:59%"></b><b style="height:42%"></b><b style="height:28%"></b><b style="height:30%"></b><b style="height:43%"></b><b style="height:63%"></b><b style="height:71%"></b><b style="height:83%"></b><b style="height:72%"></b><b style="height:49%"></b><b style="height:41%"></b><b style="height:18%"></b><b style="height:37%"></b><b style="height:60%"></b><b style="height:57%"></b><b style="height:71%"></b><b style="height:55%"></b><b style="height:64%"></b><b style="height:49%"></b><b style="height:27%"></b><b style="height:31%"></b><b style="height:44%"></b><b style="height:67%"></b><b style="height:73%"></b><b style="height:74%"></b><b style="height:64%"></b><b style="height:60%"></b><b style="height:40%"></b><b style="height:19%"></b><b style="height:40%"></b><b style="height:46%"></b><b style="height:72%"></b><b style="height:76%"></b><b style="height:84%"></b><b style="height:68%"></b><b style="height:41%"></b><b style="height:25%"></b><b style="height:30%"></b><b style="height:39%"></b><b style="height:61%"></b><b style="height:60%"></b><b style="height:59%"></b><b style="height:53%"></b><b style="height:58%"></b><b style="height:32%"></b><b style="height:19%"></b><b style="height:37%"></b><b style="height:64%"></b><b style="height:55%"></b><b style="height:70%"></b><b style="height:71%"></b><b style="height:69%"></b><b style="height:49%"></b><b style="height:27%"></b><b style="height:28%"></b><b style="height:46%"></b></div><div class="aw-lane"><i class="aw-mus" style="left:0;width:calc(61% - 3px)">Dark ambient</i><i class="aw-mus" style="left:61%;width:39%">Tension rise</i></div><div class="aw-lane"><i class="aw-sfx" style="left:0.40%;width:3.60%"></i><i class="aw-sfx" style="left:20.80%;width:2.80%"></i><i class="aw-sfx" style="left:50.40%;width:4.40%"></i><i class="aw-sfx" style="left:76.00%;width:3.20%"></i></div><span class="aw-head-line"></span></div></div></div></div>
+          <div class="aw-chat"><div class="aw-chath"><b>Chat</b><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M15 4v16"/></svg></div><div class="aw-msgs"><p>The edit plan is ready: 8 shots, music under the narration and 4 sound effects. Building it now.</p><div class="aw-me">Make the intro punchier</div><p>Done. Shot 1 is now 2 seconds and there's a whoosh on the title. Watch it from 0:00.</p><div class="aw-work"><i></i>Rendering the edit<span>0:42</span></div></div><div class="aw-input"><span>Message Claude…</span><i><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></i></div></div>
         </div>
       </div>
     </div>
