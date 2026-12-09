@@ -59,6 +59,9 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .links { display: flex; gap: 26px; font-size: 14px; }
 .links a { color: var(--ink-2); text-decoration: none; }
 .links a:hover { color: var(--ink); }
+.nav-actions { display: flex; align-items: center; gap: 10px; }
+.signin { display: inline-flex; align-items: center; justify-content: center; height: 40px; padding: 0 15px; border-radius: 11px; font-size: 14px; font-weight: 500; color: var(--ink-2); text-decoration: none; box-shadow: inset 0 0 0 1px var(--line); transition: color 140ms var(--ease), background-color 140ms var(--ease), box-shadow 140ms var(--ease); }
+.signin:hover { color: var(--ink); background: var(--raise-1); box-shadow: inset 0 0 0 1px var(--line-strong); }
 @media (max-width: 820px) { .links { display: none; } }
 
 /* sections: centered heading block */
@@ -182,155 +185,1218 @@ section { padding-block: 104px 0; }
 .style-row { padding: 16px 18px; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
 .style b { font-weight: 600; }
 
-/* tools */
-/* tools: glass carousel */
-.rail-wrap { position: relative; border-radius: 28px; padding: 28px 0; background: radial-gradient(60% 120% at 20% 0%, rgba(108,99,255,0.16), transparent 70%), radial-gradient(50% 120% at 85% 100%, rgba(61,220,151,0.10), transparent 70%), #08080a; box-shadow: 0 0 0 1px var(--line); overflow: hidden; }
-.tools { display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: 28px; padding: 4px 28px 8px; scrollbar-width: none; }
-.tools::-webkit-scrollbar { display: none; }
-.tool { flex: 0 0 280px; scroll-snap-align: start; padding: 24px; display: flex; flex-direction: column; gap: 14px; min-height: 220px; border-radius: 20px; background: rgba(255,255,255,0.05); backdrop-filter: blur(20px) saturate(160%); -webkit-backdrop-filter: blur(20px) saturate(160%); box-shadow: inset 0 1px 0 rgba(255,255,255,0.10), 0 0 0 1px rgba(255,255,255,0.10); }
-.logo { width: 52px; height: 52px; border-radius: 14px; flex: none; display: grid; place-items: center; background: rgba(255,255,255,0.06); box-shadow: inset 0 1px 0 rgba(255,255,255,0.12), 0 0 0 1px rgba(255,255,255,0.08); }
-.tool b { display: block; font-weight: 600; font-size: 18px; letter-spacing: -0.01em; }
-.tool span { font-size: 14px; color: var(--ink-2); }
-.tool .tag { margin-top: auto; font-family: var(--mono); font-size: 11px; letter-spacing: 0.04em; text-transform: uppercase; color: var(--ink-3); }
-.rail-ctrl { display: flex; justify-content: center; gap: 10px; margin-top: 20px; }
-.rail-ctrl button { width: 44px; height: 44px; border-radius: 50%; border: 0; cursor: pointer; color: var(--ink); background: rgba(255,255,255,0.06); box-shadow: inset 0 0 0 1px var(--line-strong); display: grid; place-items: center; transition: background-color 160ms var(--ease), transform 120ms var(--ease); }
-.rail-ctrl button:hover { background: rgba(255,255,255,0.12); }
-.rail-ctrl button:active { transform: scale(0.95); }
-.rail-ctrl button:disabled { opacity: 0.35; cursor: default; }
-@media (prefers-reduced-motion: reduce) { .tools { scroll-behavior: auto; } }
+/* ==========================================================================
+   SECTIONS BELOW #styles — Symmetrical Product-Page Architecture
+   ========================================================================== */
 
-/* a button after every section */
+/* Shared section dividers & eyebrow kickers */
+.sec-below { padding-block: 112px 0; }
+@media (max-width: 760px) { .sec-below { padding-block: 80px 0; } }
+.sec-below .head { margin-bottom: 48px; }
+.kicker-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgba(255,255,255,0.05);
+  box-shadow: inset 0 0 0 1px var(--line);
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+.kicker-pill .dot-g { width: 6px; height: 6px; border-radius: 50%; background: var(--green); }
+
+/* --------------------------------------------------------------------------
+   1. #different — Symmetrical 2-Up + Full-Width Colored-Ring Feature Bento
+   -------------------------------------------------------------------------- */
+.feat-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  align-items: stretch;
+}
+@media (max-width: 860px) {
+  .feat-grid { grid-template-columns: 1fr; }
+}
+.feat-card {
+  position: relative;
+  background: var(--raise-1);
+  border-radius: 24px;
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  overflow: hidden;
+  transition: box-shadow 220ms var(--ease), transform 220ms var(--ease);
+}
+
+/* Signature colored edge rings for each feature card */
+.feat-card.ring-green {
+  background: radial-gradient(110% 70% at 50% 0%, rgba(48,209,88,0.11), #101113 62%);
+  box-shadow: 0 0 0 1.5px rgba(48,209,88,0.44), 0 18px 54px rgba(48,209,88,0.10), inset 0 1px 0 rgba(48,209,88,0.28);
+}
+.feat-card.ring-green:hover {
+  box-shadow: 0 0 0 1.5px rgba(48,209,88,0.68), 0 24px 64px rgba(48,209,88,0.16), inset 0 1px 0 rgba(48,209,88,0.4);
+}
+
+.feat-card.ring-blue {
+  background: radial-gradient(110% 70% at 50% 0%, rgba(79,156,255,0.12), #101113 62%);
+  box-shadow: 0 0 0 1.5px rgba(79,156,255,0.46), 0 18px 54px rgba(79,156,255,0.11), inset 0 1px 0 rgba(79,156,255,0.3);
+}
+.feat-card.ring-blue:hover {
+  box-shadow: 0 0 0 1.5px rgba(79,156,255,0.7), 0 24px 64px rgba(79,156,255,0.18), inset 0 1px 0 rgba(79,156,255,0.45);
+}
+
+.feat-card.ring-purple {
+  grid-column: 1 / -1;
+  border: 1.5px solid transparent;
+  background:
+    radial-gradient(52% 95% at 12% 0%, rgba(145,70,255,0.20), transparent 68%) padding-box,
+    radial-gradient(52% 95% at 88% 0%, rgba(255,0,51,0.18), transparent 68%) padding-box,
+    linear-gradient(180deg, #121016, #0d0d10) padding-box,
+    linear-gradient(90deg, #9146FF 0%, #c83396 50%, #FF0033 100%) border-box;
+  box-shadow: -20px 18px 64px rgba(145,70,255,0.17), 20px 18px 64px rgba(255,0,51,0.15);
+  padding: 32px;
+}
+.feat-card.ring-purple:hover {
+  background:
+    radial-gradient(55% 95% at 12% 0%, rgba(145,70,255,0.24), transparent 68%) padding-box,
+    radial-gradient(55% 95% at 88% 0%, rgba(255,0,51,0.22), transparent 68%) padding-box,
+    linear-gradient(180deg, #131118, #0e0d11) padding-box,
+    linear-gradient(90deg, #a970ff 0%, #e03c8a 50%, #ff2449 100%) border-box;
+  box-shadow: -24px 22px 76px rgba(145,70,255,0.23), 24px 22px 76px rgba(255,0,51,0.21);
+}
+@media (max-width: 640px) {
+  .feat-card, .feat-card.ring-purple { padding: 22px; }
+}
+
+.feat-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.feat-id {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+.feat-num {
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--ink-3);
+  letter-spacing: 0.04em;
+}
+.feat-brand-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #f5effa;
+  border: 1px solid transparent;
+  background:
+    linear-gradient(90deg, rgba(145,70,255,0.24), rgba(255,0,51,0.22)) padding-box,
+    linear-gradient(90deg, rgba(169,112,255,0.65), rgba(255,59,74,0.65)) border-box;
+}
+.feat-brand-chip svg { flex: none; }
+.feat-brand-chip .chip-arrow { color: rgba(255,255,255,0.55); font-weight: 400; }
+
+.feat-card h3 {
+  font-size: 22px;
+  line-height: 1.22;
+  letter-spacing: -0.02em;
+}
+.feat-card.ring-purple h3 { font-size: clamp(22px, 2.5vw, 28px); }
+.feat-card > p {
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--ink-2);
+  margin: -4px 0 6px;
+  max-width: 44em;
+}
+
+/* Spacious, symmetrical stage panels */
+.feat-stage {
+  margin-top: auto;
+  min-height: 232px;
+  padding: 20px;
+  border-radius: 18px;
+  background: rgba(8,8,10,0.72);
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,0.09);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 16px;
+}
+.feat-card.ring-green .feat-stage { box-shadow: inset 0 0 0 1px rgba(48,209,88,0.18); }
+.feat-card.ring-blue .feat-stage { box-shadow: inset 0 0 0 1px rgba(79,156,255,0.20); }
+.feat-card.ring-purple .feat-stage {
+  min-height: 0;
+  padding: 26px 28px 22px;
+  border: 1px solid transparent;
+  background:
+    radial-gradient(48% 100% at 15% 50%, rgba(145,70,255,0.14), transparent 72%) padding-box,
+    radial-gradient(48% 100% at 85% 50%, rgba(255,0,51,0.13), transparent 72%) padding-box,
+    rgba(9,8,12,0.88) padding-box,
+    linear-gradient(90deg, rgba(145,70,255,0.42), rgba(200,51,150,0.34), rgba(255,0,51,0.42)) border-box;
+  box-shadow: none;
+}
+@media (max-width: 640px) { .feat-card.ring-purple .feat-stage { padding: 18px; } }
+
+/* Stage 1: Cloud Render Race */
+.race-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12.5px;
+  color: var(--ink-3);
+}
+.race-badge {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--green);
+  background: rgba(48,209,88,0.14);
+  box-shadow: inset 0 0 0 1px rgba(48,209,88,0.34);
+  padding: 3px 9px;
+  border-radius: 999px;
+}
+.race { width: 100%; display: flex; flex-direction: column; gap: 16px; }
+.lane { display: flex; flex-direction: column; gap: 8px; }
+.lane-top { display: flex; justify-content: space-between; align-items: baseline; font-size: 13.5px; color: var(--ink-2); }
+.lane-top b { color: var(--ink); font-weight: 600; }
+.track { height: 9px; border-radius: 99px; background: rgba(255,255,255,0.08); overflow: hidden; }
+.track i { display: block; height: 100%; width: 0; border-radius: 99px; background: linear-gradient(90deg, #52e57b, #30d158); box-shadow: 0 0 12px rgba(48,209,88,0.45); }
+.track.slow i { background: linear-gradient(90deg, #ff453a, #7d3632); }
+.race-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+.race-metric {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.race-metric b { font-size: 17px; font-weight: 600; color: var(--ink); letter-spacing: -0.01em; }
+.race-metric span { font-size: 12px; color: var(--ink-3); }
+
+/* Stage 2: Multi-Language Dubbing */
+.dub-top {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.voice {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  padding: 8px 18px;
+  border-radius: 999px;
+  background: rgba(79,156,255,0.09);
+  box-shadow: inset 0 0 0 1px rgba(79,156,255,0.28);
+  max-width: 100%;
+}
+.wave { display: flex; gap: 3px; align-items: center; height: 22px; }
+.wave i { width: 2.5px; height: 5px; border-radius: 3px; background: #7cb6ff; }
+.dubstage.on .wave i { animation: talk 900ms ease-in-out infinite; }
+@keyframes talk { 0%, 100% { height: 5px; } 50% { height: 20px; } }
+.word {
+  position: relative;
+  height: 24px;
+  min-width: 108px;
+  overflow: hidden;
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+.word span {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  transition: transform 420ms var(--ease), opacity 420ms var(--ease);
+}
+.word span.out { transform: translateY(-100%); opacity: 0; }
+.word span.in { transform: translateY(100%); opacity: 0; }
+.langs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+@media (max-width: 520px) { .langs { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.lang {
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: rgba(255,255,255,0.04);
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,0.08);
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  opacity: 0.74;
+  transition: opacity 320ms var(--ease), background-color 320ms var(--ease), box-shadow 320ms var(--ease);
+}
+.lang.lit {
+  opacity: 1;
+  background: rgba(79,156,255,0.14);
+  box-shadow: inset 0 0 0 1px rgba(79,156,255,0.48);
+}
+.lang .dot2 {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--raise-2);
+  display: grid;
+  place-items: center;
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--ink);
+  box-shadow: 0 0 0 1px var(--line);
+  flex: none;
+}
+.lang.lit .dot2 {
+  background: rgba(79,156,255,0.22);
+  color: #8cc2ff;
+  box-shadow: 0 0 0 1px rgba(79,156,255,0.52);
+}
+.lang b { font-weight: 500; font-size: 13.5px; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* Stage 3: Full-Width Twitch -> Dark Studio -> YouTube Pipeline */
+.tw-pipe {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 210px minmax(0, 1fr);
+  align-items: center;
+  gap: 0;
+}
+@media (max-width: 820px) {
+  .tw-pipe { grid-template-columns: 1fr; gap: 18px; }
+}
+.tw-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.tw-thumb {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #141018;
+  box-shadow: 0 0 0 1px rgba(255,255,255,0.12), 0 16px 40px rgba(0,0,0,0.45);
+}
+.tw-panel.is-twitch .tw-thumb {
+  box-shadow: 0 0 0 1.5px rgba(145,70,255,0.72), 0 14px 40px rgba(145,70,255,0.16);
+}
+.tw-panel.is-yt .tw-thumb {
+  box-shadow: 0 0 0 1.5px rgba(255,0,51,0.72), 0 14px 40px rgba(255,0,51,0.16);
+}
+.tw-thumb img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.tw-live {
+  position: absolute;
+  left: 12px;
+  top: 12px;
+  z-index: 2;
+  background: #e91916;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  padding: 3px 8px;
+  border-radius: 6px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.45);
+}
+.tw-glitch-badge {
+  position: absolute;
+  right: 12px;
+  top: 12px;
+  z-index: 2;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: #9146FF;
+  color: #fff;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 4px 16px rgba(145,70,255,0.55);
+}
+.tw-time {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  z-index: 2;
+  background: rgba(0,0,0,0.85);
+  color: #fff;
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 500;
+  padding: 3px 8px;
+  border-radius: 6px;
+}
+.tw-ytb {
+  position: absolute;
+  left: 12px;
+  bottom: 12px;
+  z-index: 2;
+  display: block;
+  line-height: 0;
+  filter: drop-shadow(0 2px 8px rgba(0,0,0,0.55));
+}
+.tw-cap-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 0 4px;
+}
+.tw-cap-row b { font-size: 14.5px; font-weight: 600; color: var(--ink); }
+.tw-cap-row span { font-size: 12.5px; color: var(--ink-3); }
+
+/* Center Dark Studio transformation bridge */
+.tw-bridge {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding-bottom: 26px;
+}
+@media (max-width: 820px) { .tw-bridge { padding-bottom: 0; } }
+.tw-bridge-track {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+}
+.tw-flow-line {
+  position: relative;
+  height: 2px;
+  overflow: visible;
+  background-image: linear-gradient(90deg, rgba(169,112,255,0.95) 0 7px, transparent 7px 14px);
+  background-size: 14px 2px;
+  background-repeat: repeat-x;
+  animation: tw-march 0.65s linear infinite;
+}
+.tw-flow-line::before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  left: 0;
+  width: 24px;
+  height: 4px;
+  border-radius: 99px;
+  background: linear-gradient(90deg, transparent, #d4b5ff, transparent);
+  filter: blur(1px);
+  opacity: 0;
+  animation: tw-spark 2.2s ease-in-out infinite;
+}
+.tw-flow-line.right {
+  margin-right: 4px;
+  background-image: linear-gradient(90deg, rgba(255,42,75,0.95) 0 7px, transparent 7px 14px);
+}
+.tw-flow-line.right::before {
+  background: linear-gradient(90deg, transparent, #ff7a90, transparent);
+  animation-delay: 1.1s;
+}
+.tw-flow-line.right::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  top: 50%;
+  width: 7px;
+  height: 7px;
+  border-top: 2px solid #ff2a4b;
+  border-right: 2px solid #ff2a4b;
+  transform: translateY(-50%) rotate(45deg);
+}
+@keyframes tw-march {
+  from { background-position: 0 0; }
+  to { background-position: 14px 0; }
+}
+@keyframes tw-spark {
+  0% { left: 0; opacity: 0; }
+  16% { opacity: 1; }
+  44% { left: calc(100% - 24px); opacity: 0; }
+  100% { left: calc(100% - 24px); opacity: 0; }
+}
+@media (max-width: 820px) {
+  .tw-bridge-track { grid-template-columns: auto; justify-items: center; gap: 10px; }
+  .tw-flow-line {
+    width: 2px;
+    height: 28px;
+    margin-right: 0;
+    background-image: linear-gradient(180deg, rgba(169,112,255,0.95) 0 6px, transparent 6px 12px);
+    background-size: 2px 12px;
+    background-repeat: repeat-y;
+    animation: tw-march-v 0.65s linear infinite;
+  }
+  .tw-flow-line.right {
+    background-image: linear-gradient(180deg, rgba(255,42,75,0.95) 0 6px, transparent 6px 12px);
+  }
+  .tw-flow-line::before, .tw-flow-line::after { display: none; }
+}
+@keyframes tw-march-v {
+  from { background-position: 0 0; }
+  to { background-position: 0 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tw-flow-line, .tw-flow-line::before { animation: none; }
+}
+.tw-ds-hub {
+  width: 74px;
+  height: 74px;
+  border-radius: 20px;
+  border: 1.5px solid transparent;
+  background:
+    radial-gradient(100% 100% at 50% 0%, #24172a, #121016 70%) padding-box,
+    linear-gradient(135deg, #9146FF 0%, #c83396 50%, #FF0033 100%) border-box;
+  box-shadow: -8px 0 28px rgba(145,70,255,0.34), 8px 0 28px rgba(255,0,51,0.30);
+  display: grid;
+  place-items: center;
+  padding: 12px;
+}
+.tw-ds-hub img { width: 100%; height: 100%; object-fit: contain; }
+.tw-bridge-label {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  text-align: center;
+}
+.tw-bridge-label b { font-size: 13px; font-weight: 600; color: var(--ink); }
+.tw-bridge-label span { font-size: 11.5px; color: var(--ink-3); }
+
+/* --------------------------------------------------------------------------
+   2. #tools — Consolidated 3-Card View + Expandable 3x3 Visual Grid
+   -------------------------------------------------------------------------- */
+.tools-more-wrap {
+  display: flex;
+  justify-content: center;
+  margin-top: 28px;
+}
+.tools-more-btn {
+  appearance: none;
+  border: 0;
+  cursor: pointer;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--ink);
+  background: var(--raise-1);
+  box-shadow: inset 0 0 0 1px var(--line-strong);
+  padding: 13px 24px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  transition: background-color 160ms var(--ease), box-shadow 160ms var(--ease), transform 140ms var(--ease);
+}
+.tools-more-btn:hover {
+  background: var(--raise-2);
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,0.28);
+}
+.tools-more-btn:active { transform: scale(0.98); }
+.tools-more-btn[hidden] { display: none; }
+.tools-more-btn svg { transition: transform 220ms var(--ease); }
+.tools-more-btn[aria-expanded="true"] svg { transform: rotate(180deg); }
+.tools-more-btn .sub-cnt {
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--ink-3);
+}
+@media (prefers-reduced-motion: reduce) { .tools-more-btn svg { transition: none; } }
+.tools-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 28px;
+}
+.tools-tab {
+  appearance: none;
+  border: 0;
+  cursor: pointer;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--ink-2);
+  background: var(--raise-1);
+  box-shadow: inset 0 0 0 1px var(--line);
+  padding: 9px 16px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: background-color 160ms var(--ease), color 160ms var(--ease), box-shadow 160ms var(--ease);
+}
+.tools-tab:hover {
+  color: var(--ink);
+  box-shadow: inset 0 0 0 1px var(--line-strong);
+}
+.tools-tab[aria-pressed="true"] {
+  background: var(--ink);
+  color: #0a0a0c;
+  box-shadow: none;
+}
+.tools-tab .cnt {
+  font-family: var(--mono);
+  font-size: 11.5px;
+  opacity: 0.72;
+}
+
+.tools-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+@media (max-width: 960px) { .tools-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 600px) { .tools-grid { grid-template-columns: 1fr; } }
+
+.tcard {
+  appearance: none;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  background: var(--raise-1);
+  border-radius: 20px;
+  box-shadow: 0 0 0 1px var(--line);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: transform 200ms var(--ease), box-shadow 200ms var(--ease);
+}
+.tcard[hidden] { display: none; }
+.tcard:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 0 0 1px var(--line-strong), 0 22px 48px rgba(0,0,0,0.45);
+}
+.tcard:active { transform: translateY(-1px) scale(0.99); }
+
+.tcard-shot {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  background: #0a0a0c;
+  overflow: hidden;
+  border-bottom: 1px solid var(--line);
+}
+.tcard-shot img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  transition: transform 360ms var(--ease);
+}
+.tcard:hover .tcard-shot img { transform: scale(1.035); }
+.tcard-shot::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 36px;
+  background: linear-gradient(transparent, rgba(17,17,19,0.55));
+  pointer-events: none;
+}
+.tcard-hot {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 2;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #ffb36b;
+  background: rgba(18,12,8,0.84);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  box-shadow: inset 0 0 0 1px rgba(255,140,60,0.4);
+}
+.tcard-zoom {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 2;
+  padding: 4px 9px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--ink);
+  background: rgba(12,12,14,0.82);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  box-shadow: inset 0 0 0 1px var(--line-strong);
+  opacity: 0;
+  transform: translateY(-2px);
+  transition: opacity 180ms var(--ease), transform 180ms var(--ease);
+}
+.tcard:hover .tcard-zoom,
+.tcard:focus-visible .tcard-zoom { opacity: 1; transform: none; }
+
+.tcard-body {
+  padding: 18px 20px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex: 1;
+}
+.tcard-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.tcard-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  background: var(--raise-2);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+.tcard-icon img { width: 18px; height: auto; }
+.tcard-title {
+  min-width: 0;
+  flex: 1;
+}
+.tcard-title b {
+  display: block;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.25;
+}
+.tcard-title .aka {
+  display: block;
+  font-style: normal;
+  font-size: 12px;
+  color: var(--ink-3);
+}
+.tcard-desc {
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--ink-2);
+}
+.tcard-foot {
+  margin-top: auto;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.tcard-tag {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+.tcard-open {
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--ink-2);
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  transition: color 160ms var(--ease);
+}
+.tcard:hover .tcard-open { color: var(--ink); }
+
+/* Lightbox modal with Prev / Next navigation */
+dialog.shotbox {
+  border: 0;
+  padding: 0;
+  background: transparent;
+  max-width: min(1060px, 94vw);
+  width: 100%;
+  color: var(--ink);
+}
+dialog.shotbox::backdrop {
+  background: rgba(0,0,0,0.82);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+.shotbox .frame {
+  border-radius: 22px;
+  overflow: hidden;
+  background: #0c0c0e;
+  box-shadow: 0 0 0 1px var(--line-strong), 0 40px 120px rgba(0,0,0,0.85);
+}
+.shotbox .bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 16px 14px 20px;
+  border-bottom: 1px solid var(--line);
+}
+.shotbox .bar-info {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.shotbox .bar-info b { font-size: 15px; font-weight: 600; }
+.shotbox .bar-info span { font-size: 13px; color: var(--ink-2); }
+.shotbox .bar-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: none;
+}
+.shotbox .bar-count {
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--ink-3);
+  margin-right: 4px;
+}
+.shotbox .sbtn {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 0;
+  cursor: pointer;
+  background: rgba(255,255,255,0.08);
+  color: var(--ink);
+  display: grid;
+  place-items: center;
+  transition: background-color 140ms var(--ease);
+}
+.shotbox .sbtn:hover { background: rgba(255,255,255,0.16); }
+.shotbox img { width: 100%; max-height: 76vh; object-fit: contain; background: #050506; display: block; }
+
+/* --------------------------------------------------------------------------
+   3. #compare — 50/50 Symmetrical Cost Comparison
+   -------------------------------------------------------------------------- */
+.vs-switch {
+  display: inline-flex;
+  margin: 0 auto 32px;
+  padding: 4px;
+  border-radius: 999px;
+  background: var(--raise-1);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+.vs-switch-wrap { display: flex; justify-content: center; }
+.vs-switch button {
+  appearance: none;
+  border: 0;
+  background: none;
+  color: var(--ink-2);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  height: 36px;
+  padding: 0 20px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background-color 160ms var(--ease), color 160ms var(--ease);
+}
+.vs-switch button[aria-pressed="true"] {
+  background: var(--ink);
+  color: #0a0a0c;
+}
+
+.cmp-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  max-width: 960px;
+  margin: 0 auto;
+  align-items: stretch;
+}
+@media (max-width: 760px) { .cmp-grid { grid-template-columns: 1fr; } }
+
+.cmp-card {
+  border-radius: 22px;
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  background: var(--raise-1);
+  box-shadow: 0 0 0 1px var(--line);
+}
+.cmp-card.us {
+  background: radial-gradient(120% 100% at 50% 0%, rgba(255,255,255,0.08), rgba(17,17,19,0.96) 65%);
+  box-shadow: 0 0 0 1px rgba(255,255,255,0.22), 0 24px 64px rgba(0,0,0,0.55);
+}
+.cmp-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.cmp-head h3 { font-size: 18px; font-weight: 600; color: var(--ink-2); }
+.cmp-card.us .cmp-head h3 { color: var(--ink); }
+.cmp-save {
+  font-family: var(--mono);
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--green);
+  background: rgba(48,209,88,0.12);
+  box-shadow: inset 0 0 0 1px rgba(48,209,88,0.3);
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+.cmp-price {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+.cmp-price b {
+  font-size: 46px;
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  line-height: 1;
+}
+.cmp-card.them .cmp-price b { color: var(--ink-2); }
+.cmp-price span { font-size: 15px; color: var(--ink-3); }
+
+.cmp-list {
+  margin: 0;
+  padding: 20px 0 0;
+  list-style: none;
+  border-top: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.cmp-list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 14.5px;
+  color: var(--ink-2);
+}
+.cmp-card.them .cmp-list li .val {
+  font-family: var(--mono);
+  font-size: 13.5px;
+  color: var(--ink-3);
+}
+.cmp-card.us .cmp-list li { color: var(--ink); }
+.cmp-card.us .cmp-list li .inc {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--green);
+  white-space: nowrap;
+}
+.cmp-foot {
+  margin-top: auto;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+  font-size: 13.5px;
+  color: var(--ink-3);
+}
+.cmp-card.us .cmp-foot { color: var(--ink-2); }
+.cmp-note {
+  max-width: 960px;
+  margin: 18px auto 0;
+  text-align: center;
+  font-size: 13px;
+  color: var(--ink-3);
+}
+
+/* --------------------------------------------------------------------------
+   4. #price — Symmetrical 2-Column Flagship Offer Card + 3-Col Trust Strip
+   -------------------------------------------------------------------------- */
+.offer-card {
+  max-width: 960px;
+  margin: 0 auto;
+  border-radius: 26px;
+  overflow: hidden;
+  background: radial-gradient(110% 100% at 25% 0%, rgba(255,255,255,0.075), #111113 62%);
+  box-shadow: 0 0 0 1px var(--line-strong), 0 36px 96px rgba(0,0,0,0.65);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+@media (max-width: 780px) { .offer-card { grid-template-columns: 1fr; } }
+
+.offer-buy {
+  padding: 40px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 18px;
+}
+.offer-lock {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgba(255,255,255,0.06);
+  box-shadow: inset 0 0 0 1px var(--line);
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--ink-2);
+}
+.offer-buy h3 { font-size: 20px; font-weight: 600; color: var(--ink); }
+.offer-price {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+.offer-price b {
+  font-size: 64px;
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+.offer-price span { font-size: 17px; color: var(--ink-2); }
+.offer-sub { font-size: 14.5px; color: var(--ink-2); line-height: 1.5; }
+.offer-buy .join {
+  width: 100%;
+  height: 56px;
+  font-size: 16px;
+  border-radius: 14px;
+  margin-top: 6px;
+}
+.offer-safe {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  font-size: 13px;
+  color: var(--ink-3);
+}
+
+.offer-list {
+  padding: 40px;
+  background: rgba(255,255,255,0.025);
+  box-shadow: -1px 0 0 var(--line);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 18px;
+}
+@media (max-width: 780px) {
+  .offer-buy, .offer-list { padding: 28px 24px; }
+  .offer-list { box-shadow: 0 -1px 0 var(--line); }
+}
+.offer-list-title {
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+.offer-list ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+.offer-list li {
+  display: grid;
+  grid-template-columns: 20px minmax(0, 1fr);
+  column-gap: 12px;
+  align-items: start;
+  font-size: 15px;
+  line-height: 1.45;
+  color: var(--ink);
+}
+.offer-list li svg {
+  color: var(--green);
+  margin-top: 3px;
+}
+
+/* 3-column symmetrical trust strip */
+.trust-strip {
+  max-width: 960px;
+  margin: 20px auto 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+@media (max-width: 760px) { .trust-strip { grid-template-columns: 1fr; } }
+.trust-item {
+  padding: 20px 22px;
+  border-radius: 18px;
+  background: var(--raise-1);
+  box-shadow: 0 0 0 1px var(--line);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.trust-item-head {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ink);
+}
+.trust-item-head svg { color: var(--ink-2); flex: none; }
+.trust-item p { font-size: 13.5px; line-height: 1.45; color: var(--ink-2); }
+
+/* --------------------------------------------------------------------------
+   5. #faq — Centered Clean Accordion
+   -------------------------------------------------------------------------- */
+.faq-list {
+  max-width: 760px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.faq-list details {
+  background: var(--raise-1);
+  border-radius: 16px;
+  box-shadow: 0 0 0 1px var(--line);
+  transition: box-shadow 160ms var(--ease), background-color 160ms var(--ease);
+}
+.faq-list details[open] {
+  background: #151518;
+  box-shadow: 0 0 0 1px var(--line-strong);
+}
+.faq-list summary {
+  list-style: none;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 20px 22px;
+  font-weight: 500;
+  font-size: 16.5px;
+  color: var(--ink);
+}
+.faq-list summary::-webkit-details-marker { display: none; }
+.faq-list summary::after {
+  content: '+';
+  font-size: 22px;
+  line-height: 1;
+  font-weight: 300;
+  color: var(--ink-2);
+  flex: none;
+  transition: transform 180ms var(--ease);
+}
+.faq-list details[open] summary::after { transform: rotate(45deg); }
+.faq-list details p {
+  padding: 0 22px 20px;
+  color: var(--ink-2);
+  font-size: 15px;
+  line-height: 1.6;
+}
+@media (prefers-reduced-motion: reduce) { .faq-list summary::after { transition: none; } }
+
+/* --------------------------------------------------------------------------
+   6. Final Conversion Banner + Navigable Footer
+   -------------------------------------------------------------------------- */
+.final-banner {
+  max-width: 960px;
+  margin: 96px auto 0;
+  padding: 64px 36px;
+  border-radius: 28px;
+  text-align: center;
+  background: radial-gradient(120% 130% at 50% 0%, #1c1c21 0%, #0c0c0e 65%);
+  box-shadow: 0 0 0 1px var(--line-strong);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+}
+@media (max-width: 640px) { .final-banner { margin-top: 72px; padding: 48px 22px; } }
+.final-banner h2 {
+  font-size: clamp(32px, 4.4vw, 50px);
+  line-height: 1.06;
+}
+.final-banner .lead { max-width: 32em; }
+.final-banner .join {
+  height: 58px;
+  padding: 0 32px;
+  font-size: 17px;
+  border-radius: 15px;
+  margin-top: 6px;
+}
+.final-meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 20px;
+  font-size: 13.5px;
+  color: var(--ink-3);
+}
+.final-meta span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* a button after every section (used by sections above #styles) */
 .next-cta { display: flex; flex-direction: column; align-items: center; gap: 12px; margin-top: 56px; }
 .next-cta .join { height: 60px; padding: 0 30px; font-size: 17px; border-radius: 16px; }
 .next-cta p { font-size: 14px; color: var(--ink-3); }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-/* price: what it costs, questions, final button */
-.plan .join { height: 60px; font-size: 17px; border-radius: 16px; }
-.price-more { max-width: 560px; margin: 64px auto 0; display: flex; flex-direction: column; gap: 56px; text-align: left; }
-.price-more .sub { font-size: 22px; text-align: center; margin-bottom: 18px; }
-.vs-switch { display: flex; width: max-content; margin: 0 auto 14px; padding: 3px; border-radius: 999px; background: rgba(255,255,255,0.06); box-shadow: inset 0 0 0 1px var(--line); }
-.vs-switch button { appearance: none; border: 0; background: none; color: var(--ink-2); font: inherit; font-size: 14px; font-weight: 500; height: 32px; padding: 0 16px; border-radius: 999px; cursor: pointer; }
-.vs-switch button[aria-pressed="true"] { background: rgba(255,255,255,0.14); color: var(--ink); }
-.vs { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 12px; }
-.vs .card { padding: 22px; display: flex; flex-direction: column; gap: 10px; }
-.vs h4 { margin: 0; font-size: 15px; font-weight: 500; color: var(--ink-2); }
-.vs-amt { display: flex; align-items: baseline; gap: 6px; }
-.vs-amt b { font-size: 34px; font-weight: 600; letter-spacing: -0.03em; line-height: 1.1; }
-.vs-amt span { font-size: 14px; color: var(--ink-3); }
-.vs-them .vs-amt b { color: var(--ink-2); }
-.vs ul { margin: 4px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 6px; font-size: 13px; }
-.vs li { display: flex; justify-content: space-between; gap: 12px; color: var(--ink-3); }
-.vs li .num { color: var(--ink-2); white-space: nowrap; }
-.vs-us { background: rgba(255,255,255,0.07); box-shadow: 0 0 0 1px var(--line-strong); }
-.vs-us h4 { color: var(--ink); }
-.vs-us p { font-size: 15px; color: var(--ink-2); }
-.price-more .vs-note { width: 100%; max-width: none; margin: 10px auto 0; text-align: center; font-size: 13px; color: var(--ink-3); }
-@media (max-width: 560px) { .vs { grid-template-columns: minmax(0, 1fr); } }
-.qs details { background: var(--raise-2); border-radius: 14px; }
-.qs details + details { margin-top: 8px; }
-.qs summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 16px 18px; font-weight: 500; font-size: 16px; }
-.qs summary::-webkit-details-marker { display: none; }
-.qs summary::after { content: '+'; font-size: 22px; line-height: 1; font-weight: 300; color: var(--ink-2); transition: transform 160ms var(--ease); }
-.qs details[open] summary::after { transform: rotate(45deg); }
-.qs details p { padding: 0 18px 16px; color: var(--ink-2); font-size: 15px; }
-.final { display: flex; flex-direction: column; gap: 14px; }
-.final .safe2 { display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 14px; color: var(--ink-2); }
-.final .join { width: 100%; height: 64px; font-size: 18px; border-radius: 16px; }
-@media (prefers-reduced-motion: reduce) { .qs summary::after { transition: none; } }
 
-/* price */
-.plans { display: grid; grid-template-columns: minmax(0, 1fr); max-width: 440px; margin: 0 auto; }
-.plan { padding: 32px; display: flex; flex-direction: column; gap: 22px; box-shadow: 0 0 0 1px var(--line-strong), 0 30px 80px rgba(0,0,0,0.5); border-radius: 24px; }
-.plan h3 { font-size: 20px; text-align: center; }
-.plan .join, .plan .ghost { margin-top: auto; width: 100%; justify-content: center; text-align: center; white-space: nowrap; }
-.amount { display: flex; align-items: baseline; gap: 8px; justify-content: center; }
-.ghost { justify-content: center; }
-.amount b { font-size: 60px; font-weight: 600; letter-spacing: -0.04em; line-height: 1; }
-.amount span { color: var(--ink-2); }
-.plan ul { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 14px; }
-.plan li { display: grid; grid-template-columns: 14px minmax(0, 1fr); column-gap: 12px; align-items: center; font-size: 15px; line-height: 1.4; color: var(--ink-2); }
-.terms { margin: 20px auto 0; max-width: 900px; font-size: 13px; color: var(--ink-3); text-align: center; }
+footer.site {
+  margin-top: 88px;
+  padding-block: 40px 56px;
+  border-top: 1px solid var(--line);
+  font-size: 13px;
+  color: var(--ink-3);
+}
+footer.site .wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  align-items: center;
+  text-align: center;
+}
+footer.site .foot-top {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--line);
+}
+@media (max-width: 760px) {
+  footer.site .foot-top { flex-direction: column; justify-content: center; }
+}
+footer.site nav {
+  display: flex;
+  gap: 8px 22px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+footer.site nav a {
+  color: var(--ink-2);
+  text-decoration: none;
+  font-size: 13.5px;
+  transition: color 140ms var(--ease);
+}
+footer.site nav a:hover { color: var(--ink); }
+footer.site .foot-legal {
+  max-width: 760px;
+  line-height: 1.6;
+  color: var(--ink-3);
+}
 
-/* last */
-.last { margin-top: 104px; padding: 72px 32px; border-radius: 28px; text-align: center; background: radial-gradient(120% 140% at 50% 0%, #1b1b1f 0%, #0b0b0d 60%); box-shadow: 0 0 0 1px var(--line); display: flex; flex-direction: column; align-items: center; gap: 18px; }
-.last h2 { font-size: clamp(34px, 4.8vw, 56px); line-height: 1.04; }
-.last p { color: var(--ink-2); max-width: 32em; }
-
-footer.site { margin-top: 72px; padding-block: 32px 48px; border-top: 1px solid var(--line); font-size: 13px; color: var(--ink-3); }
-footer.site .wrap { display: flex; flex-direction: column; gap: 12px; align-items: center; text-align: center; }
-footer.site nav { display: flex; gap: 20px; flex-wrap: wrap; justify-content: center; }
-footer.site a { color: var(--ink-2); }
-
-/* languages */
-.dubstage { position: relative; padding: 40px 24px 32px; border-radius: 28px; background: radial-gradient(70% 90% at 50% 0%, rgba(255,255,255,0.06), transparent 70%), #08080a; box-shadow: 0 0 0 1px var(--line); overflow: hidden; }
-.hub { display: flex; flex-direction: column; align-items: center; gap: 14px; }
-.avatar { width: 76px; height: 76px; border-radius: 50%; display: grid; place-items: center; background: linear-gradient(180deg, #ffffff, #d9dae0); box-shadow: 0 0 0 6px rgba(255,255,255,0.06), 0 20px 50px rgba(0,0,0,0.6); }
-.hub-name { font-weight: 600; }
-.voice { display: flex; align-items: center; gap: 16px; padding: 10px 18px; border-radius: 999px; background: rgba(255,255,255,0.05); box-shadow: inset 0 0 0 1px var(--line); }
-.wave { display: flex; gap: 3px; align-items: center; height: 26px; }
-.wave i { width: 3px; height: 6px; border-radius: 3px; background: var(--ink-2); }
-.dubstage.on .wave i { animation: talk 900ms ease-in-out infinite; }
-@keyframes talk { 0%, 100% { height: 6px; } 50% { height: 24px; } }
-.word { position: relative; height: 30px; min-width: 120px; overflow: hidden; font-size: 22px; font-weight: 600; letter-spacing: -0.01em; }
-.word span { position: absolute; inset: 0; display: flex; align-items: center; transition: transform 500ms var(--ease), opacity 500ms var(--ease); }
-.word span.out { transform: translateY(-100%); opacity: 0; }
-.word span.in { transform: translateY(100%); opacity: 0; }
-.links-svg { display: block; width: 100%; height: 90px; margin: 0 0 6px; }
-.links-svg path { fill: none; stroke: rgba(255,255,255,0.22); stroke-width: 1.5; stroke-dasharray: 4 6; }
-.dubstage.on .links-svg path { animation: flow 1.6s linear infinite; }
-@keyframes flow { to { stroke-dashoffset: -20; } }
-.langs { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; }
-@media (max-width: 900px) { .langs { grid-template-columns: repeat(3, minmax(0, 1fr)); } .links-svg { display: none; } .hub { margin-top: 24px; } }
-.lang { padding: 16px; border-radius: 16px; background: rgba(255,255,255,0.05); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); box-shadow: inset 0 1px 0 rgba(255,255,255,0.08), 0 0 0 1px rgba(255,255,255,0.08); display: flex; flex-direction: column; gap: 10px; opacity: 0.35; transform: translateY(8px); transition: opacity 600ms var(--ease), transform 600ms var(--ease); }
-.lang.lit { opacity: 1; transform: none; }
-.lang .mini { display: flex; align-items: center; gap: 8px; }
-.lang .dot2 { width: 26px; height: 26px; border-radius: 50%; background: var(--raise-2); display: grid; place-items: center; font-family: var(--mono); font-size: 10px; color: var(--ink); box-shadow: 0 0 0 1px var(--line); }
-.lang b { font-weight: 600; font-size: 15px; }
-@media (max-width: 560px) { .langs { grid-template-columns: repeat(2, minmax(0, 1fr)); } .lang { padding: 14px; } }
-.lang span { font-size: 13px; color: var(--ink-2); }
-
-/* render race */
-.race { width: 100%; display: flex; flex-direction: column; gap: 18px; margin: 6px 0 8px; }
-.lane { display: flex; flex-direction: column; gap: 8px; }
-.lane-top { display: flex; justify-content: space-between; font-size: 13px; color: var(--ink-2); }
-.lane-top b { color: var(--ink); font-weight: 600; }
-.track { height: 8px; border-radius: 99px; background: rgba(255,255,255,0.07); overflow: hidden; }
-.track i { display: block; height: 100%; width: 0; border-radius: 99px; background: linear-gradient(90deg, #8e8e96, #30d158); }
-.track.slow i { background: linear-gradient(90deg, #ff453a, #6b6b72); }
-.tile.wide { grid-column: span 2; }
-.nx { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
-.nx-card { padding: 24px; display: grid; grid-row: span 3; grid-template-rows: subgrid; row-gap: 8px; }
-.nx-card h3 { margin: 0; font-size: 19px; line-height: 1.25; letter-spacing: -0.01em; }
-.nx-card > p { margin: 0; font-size: 14px; color: var(--ink-2); }
-.nx-vis { position: relative; margin-top: 14px; min-height: 250px; padding: 16px; border-radius: 14px; background: rgba(255,255,255,0.03); box-shadow: inset 0 0 0 1px var(--line); display: flex; flex-direction: column; justify-content: center; gap: 12px; }
-.nx-vis.dubstage { overflow: visible; }
-.nx-vis .race { margin: 0; }
-.nx-vis .hub { margin: 0; }
-.nx-vis .langs { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
-.nx-vis .lang { padding: 8px; border-radius: 12px; }
-.nx-vis .lang .mini { gap: 6px; }
-.nx-vis .lang .dot2 { width: 22px; height: 22px; font-size: 9px; flex: none; }
-.nx-vis .lang b { font-size: 13px; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.nx-vis .tw-card { width: 100%; }
-.nx-vis > .pill { position: absolute; top: 10px; right: 10px; z-index: 2; }
-.nx-cut { display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 12px; color: var(--ink-3); }
-.nx-cut img { width: 22px; height: 22px; }
-@media (max-width: 900px) { .nx { grid-template-columns: minmax(0, 1fr); } .nx-vis { min-height: 0; } }
-@media (max-width: 640px) { .tile.wide { grid-column: auto; } }
-
-button.tool { font: inherit; color: inherit; text-align: left; border: 0; cursor: pointer; transition: transform 160ms var(--ease), box-shadow 160ms var(--ease); }
-button.tool:hover { box-shadow: inset 0 1px 0 rgba(255,255,255,0.14), 0 0 0 1px rgba(255,255,255,0.22); transform: translateY(-2px); }
-button.tool:active { transform: scale(0.98); }
-.tool .tt { display: flex; flex-direction: column; gap: 4px; }
-.tool .tt span { font-size: 14px; color: var(--ink-2); }
-.tool .aka { font-style: normal; font-weight: 500; color: var(--ink-2); }
-.tool .see { font-size: 13px; color: var(--ink); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--line-strong); }
-dialog.shotbox { border: 0; padding: 0; background: transparent; max-width: min(1100px, 94vw); width: 100%; color: var(--ink); }
-dialog.shotbox::backdrop { background: rgba(0,0,0,0.78); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
-.shotbox .frame { border-radius: 20px; overflow: hidden; background: #0c0c0e; box-shadow: 0 0 0 1px var(--line-strong), 0 40px 120px rgba(0,0,0,0.8); }
-.shotbox .bar { display: flex; justify-content: space-between; align-items: center; padding: 14px 16px 14px 20px; border-bottom: 1px solid var(--line); font-weight: 600; }
-.shotbox .x { width: 36px; height: 36px; border-radius: 50%; border: 0; cursor: pointer; background: rgba(255,255,255,0.08); color: var(--ink); display: grid; place-items: center; }
-.shotbox img { width: 100%; height: auto; display: block; }
 
 
 /* hero dot field: a ring of blue dashes that drifts behind the hero and follows the pointer */
@@ -371,21 +1437,6 @@ main { position: relative; }
 .more-blank { display: grid; place-items: center; }
 .more-blank span { font-size: 44px; font-weight: 300; color: var(--ink-3); }
 @media (max-width: 640px) { .styles-soon, .style-live .style-pair { grid-template-columns: 1fr; } }
-.twband { margin-top: 24px; padding: 24px; border-radius: 22px; background: #0f0b16; box-shadow: 0 0 0 1px rgba(145,70,255,0.45); }
-.tw-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 20px; flex-wrap: wrap; }
-.tw-name { display: flex; align-items: center; gap: 12px; font-size: 18px; }
-.tw-flow { display: grid; grid-template-columns: minmax(0, 1fr) 72px auto 72px minmax(0, 1fr); align-items: center; gap: 0; }
-@media (max-width: 760px) { .tw-flow { grid-template-columns: 1fr; justify-items: center; } .tw-arrow { transform: rotate(90deg); } .tw-card { width: 100%; } }
-.tw-card { overflow: hidden; background: #141018; }
-.tw-screen { position: relative; aspect-ratio: 16 / 9; display: grid; place-items: center; background: #1a1324; }
-.tw-screen.tw-yt { background: #1b1b1f; }
-.tw-live { position: absolute; left: 10px; top: 10px; background: #e91916; color: #fff; font-size: 12px; font-weight: 600; padding: 2px 7px; border-radius: 4px; }
-.tw-time { position: absolute; right: 10px; bottom: 10px; background: rgba(0,0,0,0.8); color: #fff; font-size: 12px; padding: 2px 6px; border-radius: 4px; }
-.tw-arrow { display: grid; place-items: center; }
-.tw-mid { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 0 6px; }
-.tw-ds { width: 96px; display: block; }
-.tw-ds img { width: 100%; height: auto; display: block; }
-.tw-sub { font-size: 13px; color: var(--ink-2); font-weight: 400; }
 .styles-more { margin-top: 20px; text-align: center; color: var(--ink-2); font-size: 15px; }
 
 .style-live { padding: 18px; display: flex; flex-direction: column; gap: 16px; }
@@ -522,70 +1573,7 @@ main { position: relative; }
 @media (max-width: 1000px) { .aw-body { grid-template-columns: 138px minmax(0, 1fr) 196px; } .aw-zoom, .aw-msgs p:first-child { display: none; } }
 @media (max-width: 720px) { .aw-body { grid-template-columns: minmax(0, 1fr); } .aw-side, .aw-chat, .aw-right, .aw-head img, .aw-steps > i, .aw-steps em { display: none; } .aw-grid { grid-template-columns: 70px minmax(0, 1fr); } }
 
-.tool { position: relative; overflow: hidden; }
-.tool .logo.o4c img { width: 24px; height: auto; display: block; }
-.tool .hold { position: absolute; left: 0; bottom: 0; height: 2px; width: 100%; background: linear-gradient(90deg, #3ddc97, #6c63ff); transform: scaleX(0); transform-origin: left; opacity: 0; }
-.tool.holding .hold { opacity: 1; transform: scaleX(1); transition: transform 900ms linear; }
-.peek { position: fixed; z-index: 60; width: min(620px, 92vw); border-radius: 16px; overflow: hidden; background: #0c0c0e; box-shadow: 0 0 0 1px var(--line-strong), 0 30px 90px rgba(0,0,0,0.75); pointer-events: none; opacity: 0; transform: translateY(8px) scale(0.97); transition: opacity 200ms var(--ease), transform 200ms var(--ease); }
-.peek.on { opacity: 1; transform: none; }
-.peek img { width: 100%; height: auto; display: block; }
-.peek b { display: block; padding: 10px 14px; font-size: 13px; font-weight: 600; border-bottom: 1px solid var(--line); }
-@media (prefers-reduced-motion: reduce) { .tool.holding .hold { transition: none; } .peek { transition: none; } }
-.tw-shot { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.tw-live { z-index: 1; box-shadow: 0 2px 8px rgba(0,0,0,0.4); }
-.tw-time { z-index: 1; }
-.tw-ytb { position: absolute; left: 10px; bottom: 10px; z-index: 1; display: block; line-height: 0; filter: drop-shadow(0 2px 6px rgba(0,0,0,0.45)); }
-.tw-arrow { align-self: center; }
-.tw-dash { display: block; width: 100%; height: 4px; overflow: visible; }
-.tw-dash path { fill: none; stroke: rgba(255,255,255,0.9); stroke-width: 1.5; stroke-dasharray: 4 6; vector-effect: non-scaling-stroke; animation: flow 1.2s linear infinite; }
-@media (prefers-reduced-motion: reduce) { .tw-dash path { animation: none; } }
-.tw-mid { padding: 0; position: relative; z-index: 1; }
-.tw-flow > .tw-arrow:nth-child(2) .tw-dash { width: calc(100% + 14px); }
-.tw-flow > .tw-arrow:nth-child(4) .tw-dash { width: calc(100% + 14px); margin-left: -14px; }
-@media (max-width: 760px) { .tw-flow > .tw-arrow .tw-dash { width: 100%; margin-left: 0; } }
-@media (max-width: 760px) { .tw-arrow { width: 48px; } }
-.lockline { display: flex; align-items: center; justify-content: center; gap: 10px; flex-wrap: wrap; }
-.lockline .lk { flex: none; color: var(--ink); }
-.last .head { margin-bottom: 8px; }
-.last .plans { width: 100%; }
-.last .lock-small { margin-top: 4px; font-size: 14px; color: var(--ink-2); max-width: none; }
-.last .plan li { text-align: left; }
-@media (max-width: 560px) { .lockline .lk:last-child { display: none; } }
-#price.last { padding: 88px 56px 64px; align-items: stretch; text-align: left; gap: 0; }
-#price .head { text-align: center; margin: 0 auto 44px; }
-#price .plans { max-width: 900px; margin: 0 auto; }
-#price .plan { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 0; padding: 0; overflow: hidden; }
-#price .plan-buy { padding: 36px 36px 32px; display: flex; flex-direction: column; gap: 14px; align-items: flex-start; }
-#price .plan h3 { text-align: left; font-size: 16px; font-weight: 500; color: var(--ink-2); }
-#price .plan .amount { justify-content: flex-start; }
-#price .plan .join { width: auto; height: 48px; font-size: 15px; border-radius: 999px; padding: 0 26px; margin-top: 10px; }
-#price .plan-small { font-size: 13px; color: var(--ink-3); margin: 0; line-height: 1.5; }
-#price .plan ul { padding: 36px; gap: 18px; justify-content: center; box-shadow: -1px 0 0 var(--line); background: rgba(255,255,255,0.02); }
-#price .price-more { max-width: 900px; margin: 96px auto 0; gap: 96px; }
-#price .vs-wrap, #price .qs { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 48px; align-items: start; }
-#price .sec-head .sub { text-align: left; font-size: clamp(28px, 3.4vw, 40px); letter-spacing: -0.02em; margin: 0 0 12px; }
-#price .sec-head p { color: var(--ink-2); font-size: 15px; margin: 0; max-width: none; }
-#price .vs-wrap .sec-head p { margin-bottom: 20px; }
-#price .vs-switch { margin: 0; }
-#price .vs .card { padding: 24px; }
-#price .vs-note { text-align: left; margin-top: 12px; }
-#price .qs details { background: none; border-radius: 0; box-shadow: 0 1px 0 var(--line); }
-#price .qs details:first-of-type { box-shadow: 0 -1px 0 var(--line), 0 1px 0 var(--line); }
-#price .qs details + details { margin-top: 0; }
-#price .qs summary { padding: 18px 2px; }
-#price .qs details p { padding: 0 2px 18px; }
-#price .final { align-items: center; gap: 12px; padding-top: 56px; box-shadow: 0 -1px 0 var(--line); }
-#price .final .join { width: auto; height: 52px; padding: 0 30px; border-radius: 999px; font-size: 16px; }
-#price .final .safe2, #price .lockline { font-size: 13px; color: var(--ink-3); margin: 0; }
-@media (max-width: 760px) {
-  #price.last { padding: 48px 18px; }
-  #price .plan { grid-template-columns: 1fr; }
-  #price .plan-buy { padding: 28px 24px 24px; }
-  #price .plan ul { padding: 24px; box-shadow: 0 -1px 0 var(--line); }
-  #price .vs-wrap, #price .qs { grid-template-columns: 1fr; gap: 20px; }
-  #price .price-more { margin-top: 64px; gap: 64px; }
-}
-.tool .hot { position: absolute; top: 18px; right: 18px; padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; color: #ffb36b; background: rgba(255,120,40,0.14); box-shadow: inset 0 0 0 1px rgba(255,140,60,0.35); }
+/* end stylesheet */
 </style>
 </head>
 <body>
@@ -593,7 +1581,10 @@ main { position: relative; }
 <header class="nav">
   <div class="wrap">
     <a class="brand" href="#top"><img class="dlogo" src="assets/logo-d.png" alt="" width="20" height="23">Dark Studio</a>
-    <a class="join small" href="https://www.skool.com/dark-academy-9467/about">Get started</a>
+    <div class="nav-actions">
+      <a class="signin" href="https://app.getdarkstudio.com/signin">Sign in</a>
+      <a class="join small" href="https://www.skool.com/dark-academy-9467/about">Get started</a>
+    </div>
   </div>
 </header>
 
@@ -700,10 +1691,6 @@ main { position: relative; }
         </div>
       </div>
 
-      <div class="next-cta">
-        <a class="join" href="https://www.skool.com/dark-academy-9467/about">Get started for $57 a month</a>
-        <p>Your first payment back within 7 days if it's not for you.</p>
-      </div>
 </section>
 
     <!-- STUDIO -->
@@ -721,10 +1708,6 @@ main { position: relative; }
           <figcaption><b class="num">773.2K views · 7.2K likes · +1.2K subscribers</b></figcaption>
         </figure>
       </div>
-      <div class="next-cta">
-        <a class="join" href="https://www.skool.com/dark-academy-9467/about">Get started for $57 a month</a>
-        <p>Your first payment back within 7 days if it's not for you.</p>
-      </div>
     </section>
 
     <!-- EDITS -->
@@ -740,10 +1723,6 @@ main { position: relative; }
         <div class="card edit"><video class="autoclip" muted loop playsinline preload="none" poster="assets/poster-clip-fmg-subway-surfers.webp" aria-label="The Subway Surfers parallax scene"><source src="assets/web-clip-fmg-subway-surfers.mp4" type="video/mp4"></video></div>
         <div class="card edit"><video class="autoclip" muted loop playsinline preload="none" poster="assets/poster-clip-mascot.webp" aria-label="The mascot popping in"><source src="assets/web-clip-mascot.mp4" type="video/mp4"></video></div>
         <div class="card edit"><video class="autoclip" muted loop playsinline preload="none" poster="assets/poster-clip-graphics-paradox.webp" aria-label="An animated chart from The Video Game Graphics Paradox"><source src="assets/web-clip-graphics-paradox.mp4" type="video/mp4"></video></div>
-      </div>
-      <div class="next-cta">
-        <a class="join" href="https://www.skool.com/dark-academy-9467/about">Get started for $57 a month</a>
-        <p>Your first payment back within 7 days if it's not for you.</p>
       </div>
     </section>
 
@@ -765,31 +1744,27 @@ main { position: relative; }
           <div class="st-art"><figure class="st-fig"><div class="st-tile"><img src="assets/style-cartoon.webp" alt="Cartoon style cover" width="960" height="536" loading="lazy"></div><figcaption>Cartoon</figcaption></figure><figure class="st-fig"><div class="st-tile"><img src="assets/style-drama.webp" alt="Drama documentary style cover" width="960" height="536" loading="lazy"></div><figcaption>Drama</figcaption></figure></div>
           <span class="pill live">Live</span>
         </article>
-        <article class="st-card">
+        <article class="st-card live">
           <span class="st-num">02</span>
+          <h3 class="st-name">Storytelling explainers</h3>
+          <p class="st-line">The movies, anime and shows you love, explained.</p>
+          <div class="st-art"><figure class="st-fig"><div class="st-tile"><img src="assets/style-movies-tv.webp" alt="Movies and TV explainer style cover" width="960" height="536" loading="lazy"></div><figcaption>Movies &amp; TV</figcaption></figure><figure class="st-fig"><div class="st-tile"><img src="assets/style-anime.webp" alt="Anime explainer style cover" width="960" height="536" loading="lazy"></div><figcaption>Anime</figcaption></figure></div>
+          <span class="pill live">Live</span>
+        </article>
+        <article class="st-card">
+          <span class="st-num">03</span>
           <h3 class="st-name">Gaming</h3>
           <p class="st-line">Comedy and competitive gaming videos.</p>
           <div class="st-art"><figure class="st-fig"><div class="st-tile"><img src="assets/style-gaming-comedy.webp" alt="Comedy gaming style cover" width="960" height="536" loading="lazy"></div><figcaption>Comedy</figcaption></figure><figure class="st-fig"><div class="st-tile"><img src="assets/style-gaming-competitive.webp" alt="Competitive gaming style cover" width="960" height="536" loading="lazy"></div><figcaption>Competitive</figcaption></figure></div>
           <span class="pill">Coming soon</span>
         </article>
         <article class="st-card">
-          <span class="st-num">03</span>
-          <h3 class="st-name">Storytelling explainers</h3>
-          <p class="st-line">The movies, anime and shows you love, explained.</p>
-          <div class="st-art"><figure class="st-fig"><div class="st-tile"><img src="assets/style-movies-tv.webp" alt="Movies and TV explainer style cover" width="960" height="536" loading="lazy"></div><figcaption>Movies &amp; TV</figcaption></figure><figure class="st-fig"><div class="st-tile"><img src="assets/style-anime.webp" alt="Anime explainer style cover" width="960" height="536" loading="lazy"></div><figcaption>Anime</figcaption></figure></div>
-          <span class="pill">Coming soon</span>
-        </article>
-        <article class="st-card live">
           <span class="st-num">04</span>
           <h3 class="st-name">Educational</h3>
           <p class="st-line">Info content and business explainers.</p>
           <div class="st-art"><figure class="st-fig"><div class="st-tile"><img src="assets/style-gaming-info.webp" alt="Info content style cover" width="960" height="536" loading="lazy"></div><figcaption>Info Content</figcaption></figure><figure class="st-fig"><div class="st-tile"><img src="assets/style-entrepreneurship.webp" alt="Entrepreneurship style cover" width="960" height="536" loading="lazy"></div><figcaption>Entrepreneurship</figcaption></figure></div>
-          <span class="pill live">Live</span>
+          <span class="pill">Coming soon</span>
         </article>
-      </div>
-      <div class="next-cta">
-        <a class="join" href="https://www.skool.com/dark-academy-9467/about">Get started for $57 a month</a>
-        <p>Your first payment back within 7 days if it's not for you.</p>
       </div>
     </section>
 
@@ -798,160 +1773,462 @@ main { position: relative; }
 
 
     <!-- DIFFERENT -->
-    <section id="different" aria-labelledby="diff-title">
+    <section id="different" class="sec-below" aria-labelledby="diff-title">
       <div class="head">
+        <span class="kicker-pill"><span class="dot-g" aria-hidden="true"></span>Built different</span>
         <h2 class="title" id="diff-title">What nobody else <em class="s">does.</em></h2>
-        <p class="lead">Faster renders, every language and your Twitch streams, all in one app.</p>
+        <p class="lead">Cloud rendering, multi-language dubbing, and Twitch-to-YouTube workflows — all inside one studio.</p>
       </div>
-      <div class="nx">
-        <div class="card nx-card" id="racecard">
+      <div class="feat-grid">
+        <article class="feat-card ring-green" id="racecard">
+          <div class="feat-top">
+            <span class="feat-num">01 · CLOUD RENDER</span>
+            <span class="pill live">Live</span>
+          </div>
           <h3>A 45-minute video, rendered in under 2 hours</h3>
-          <p>Not on your PC. Keep working while it renders.</p>
-          <div class="nx-vis">
-          <div class="race" aria-label="Render race: Dark Studio finishes while your own PC is still rendering">
-            <div class="lane"><div class="lane-top"><b>Dark Studio</b><span id="fastpct" class="num">0%</span></div><div class="track"><i id="fastbar"></i></div></div>
-            <div class="lane"><div class="lane-top"><span>Your own PC</span><span id="slowpct" class="num">0%</span></div><div class="track slow"><i id="slowbar"></i></div></div>
+          <p>Offloaded to cloud GPUs so your PC stays cool and completely free while it renders.</p>
+          <div class="feat-stage" aria-label="Render race: Dark Studio finishes in cloud while a local PC is still at 16%">
+            <div class="race-head">
+              <span>45-min 1080p60 render</span>
+              <span class="race-badge">Cloud GPU</span>
+            </div>
+            <div class="race">
+              <div class="lane">
+                <div class="lane-top"><b>Dark Studio Cloud</b><span id="fastpct" class="num">0%</span></div>
+                <div class="track"><i id="fastbar"></i></div>
+              </div>
+              <div class="lane">
+                <div class="lane-top"><span>Your own PC</span><span id="slowpct" class="num">0%</span></div>
+                <div class="track slow"><i id="slowbar"></i></div>
+              </div>
+            </div>
+            <div class="race-metrics num">
+              <div class="race-metric"><b>&lt; 2 hrs</b><span>Cloud render time</span></div>
+              <div class="race-metric"><b>0%</b><span>Your PC load</span></div>
+              <div class="race-metric"><b>1080p60</b><span>Full quality</span></div>
+            </div>
           </div>
+        </article>
+
+        <article class="feat-card ring-blue">
+          <div class="feat-top">
+            <span class="feat-num">02 · GLOBAL DUBBING</span>
+            <span class="pill live">Live</span>
           </div>
-        </div>
-        <div class="card nx-card">
           <h3>One channel. Any language.</h3>
-          <p>Reupload your videos in new languages and earn up to 6x the revenue.</p>
-          <div class="nx-vis dubstage" id="dubstage">
-        <div class="hub">
-          <div class="voice" aria-hidden="true"><div class="wave" id="dubwave"></div><div class="word" id="dubword"><span>Hello</span></div></div>
-        </div>
-        <div class="langs">
-          <div class="lang"><div class="mini"><span class="dot2">ES</span><b>Spanish</b></div></div>
-          <div class="lang"><div class="mini"><span class="dot2">PT</span><b>Portuguese</b></div></div>
-          <div class="lang"><div class="mini"><span class="dot2">FR</span><b>French</b></div></div>
-          <div class="lang"><div class="mini"><span class="dot2">DE</span><b>German</b></div></div>
-          <div class="lang"><div class="mini"><span class="dot2">HI</span><b>Hindi</b></div></div>
-          <div class="lang"><div class="mini"><span class="dot2">JA</span><b>Japanese</b></div></div>
-        </div>
+          <p>Dub and reupload your winning videos across global channels for up to 6x the revenue.</p>
+          <div class="feat-stage dubstage" id="dubstage">
+            <div class="dub-top">
+              <div class="voice" aria-hidden="true">
+                <div class="wave" id="dubwave"></div>
+                <div class="word" id="dubword"><span>Hello</span></div>
+              </div>
+            </div>
+            <div class="langs">
+              <div class="lang lit"><span class="dot2">ES</span><b>Spanish</b></div>
+              <div class="lang"><span class="dot2">PT</span><b>Portuguese</b></div>
+              <div class="lang"><span class="dot2">FR</span><b>French</b></div>
+              <div class="lang"><span class="dot2">DE</span><b>German</b></div>
+              <div class="lang"><span class="dot2">HI</span><b>Hindi</b></div>
+              <div class="lang"><span class="dot2">JA</span><b>Japanese</b></div>
+            </div>
           </div>
-        </div>
-        <div class="card nx-card">
-          <h3>Your Twitch streams, as YouTube videos</h3>
-          <p>Dark Studio cuts your streams into finished videos in your gaming style.</p>
-          <div class="nx-vis">
+        </article>
+
+        <article class="feat-card ring-purple">
+          <div class="feat-top">
+            <div class="feat-id">
+              <span class="feat-brand-chip">
+                <svg width="14" height="15" viewBox="0 0 24 28" fill="#b987ff" aria-hidden="true"><path d="M2.149 0L.537 4.119v19.622h5.731V28h3.224l3.045-4.259h4.657l6.269-6.269V0H2.149zm19.164 16.418l-3.582 3.582h-5.731l-3.045 3.045V20H4.119V2.149h17.194v14.269z"/><path d="M17.373 6.269h-2.149v6.269h2.149V6.269zm-5.731 0H9.493v6.269h2.149V6.269z"/></svg>
+                Twitch
+                <span class="chip-arrow" aria-hidden="true">→</span>
+                <svg width="16" height="12" viewBox="0 0 16 12" aria-hidden="true"><rect width="16" height="12" rx="3" fill="#ff0033"/><path d="M6.4 3.4l4 2.6-4 2.6z" fill="#fff"/></svg>
+                YouTube
+              </span>
+              <span class="feat-num">03</span>
+            </div>
             <span class="pill">Coming soon</span>
-            <div class="card tw-card"><div class="tw-screen"><img class="tw-shot" src="assets/twitch-streamer.webp" alt="A streamer playing live" width="960" height="540" loading="lazy"><span class="tw-live">LIVE</span></div></div>
-            <div class="nx-cut"><img src="assets/logo-3d-cut.webp" alt="" width="240" height="238">Dark Studio cuts it</div>
-            <div class="card tw-card"><div class="tw-screen tw-yt"><img class="tw-shot" src="assets/twitch-video-thumb.webp" alt="Finished YouTube video thumbnail" width="960" height="540" loading="lazy"><span class="tw-ytb"><svg width="30" height="22" viewBox="0 0 16 12" aria-hidden="true"><rect width="16" height="12" rx="3" fill="#ff0033"/><path d="M6.4 3.4l4 2.6-4 2.6z" fill="#fff"/></svg></span><span class="tw-time">18:42</span></div></div>
           </div>
-        </div>
-      </div>
-      <div class="next-cta">
-        <a class="join" href="https://www.skool.com/dark-academy-9467/about">Get started for $57 a month</a>
-        <p>Your first payment back within 7 days if it's not for you.</p>
+          <h3>Your Twitch streams, as YouTube videos</h3>
+          <p>Drop in a live stream VOD and Dark Studio automatically finds the highlights, cuts out dead air, and edits a finished YouTube video in your gaming style.</p>
+          <div class="feat-stage">
+            <div class="tw-pipe">
+              <div class="tw-panel is-twitch">
+                <div class="tw-thumb">
+                  <img src="assets/twitch-streamer.webp" alt="Raw Twitch live stream VOD" width="960" height="540" loading="lazy">
+                  <span class="tw-live">LIVE</span>
+                  <span class="tw-glitch-badge" aria-hidden="true">
+                    <svg width="16" height="18" viewBox="0 0 24 28" fill="currentColor"><path d="M2.149 0L.537 4.119v19.622h5.731V28h3.224l3.045-4.259h4.657l6.269-6.269V0H2.149zm19.164 16.418l-3.582 3.582h-5.731l-3.045 3.045V20H4.119V2.149h17.194v14.269z"/><path d="M17.373 6.269h-2.149v6.269h2.149V6.269zm-5.731 0H9.493v6.269h2.149V6.269z"/></svg>
+                  </span>
+                </div>
+                <div class="tw-cap-row">
+                  <b>Raw Twitch Stream</b>
+                  <span>Hours of unedited VOD</span>
+                </div>
+              </div>
+
+              <div class="tw-bridge" aria-hidden="true">
+                <div class="tw-bridge-track">
+                  <span class="tw-flow-line"></span>
+                  <div class="tw-ds-hub">
+                    <img src="assets/logo-3d-cut.webp" alt="Dark Studio logo" width="240" height="238">
+                  </div>
+                  <span class="tw-flow-line right"></span>
+                </div>
+                <div class="tw-bridge-label">
+                  <b>Dark Studio</b>
+                  <span>Auto-cuts &amp; edits</span>
+                </div>
+              </div>
+
+              <div class="tw-panel is-yt">
+                <div class="tw-thumb">
+                  <img src="assets/twitch-video-thumb.webp" alt="Finished YouTube video edit" width="960" height="540" loading="lazy">
+                  <span class="tw-ytb"><svg width="30" height="21" viewBox="0 0 16 12" aria-hidden="true"><rect width="16" height="12" rx="3" fill="#ff0033"/><path d="M6.4 3.4l4 2.6-4 2.6z" fill="#fff"/></svg></span>
+                  <span class="tw-time">18:42</span>
+                </div>
+                <div class="tw-cap-row">
+                  <b>Finished YouTube Video</b>
+                  <span>Paced &amp; ready to upload</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
       </div>
     </section>
 
     <!-- TOOLS -->
-    <section id="tools" aria-labelledby="tools-title">
+    <section id="tools" class="sec-below" aria-labelledby="tools-title">
       <div class="head">
+        <span class="kicker-pill">Included toolkit · 9 tools</span>
         <h2 class="title" id="tools-title">Every tool I use, <em class="s">included.</em></h2>
-        <p class="lead">Ideas, research and trackers, set up for your channel. At no extra cost.</p>
+        <p class="lead">Outlier finders, trackers, and research feeds pre-configured for your channel. Click any tool to inspect it full-size.</p>
       </div>
-      <div class="rail-wrap"><div class="tools" id="tools-rail" tabindex="0" aria-label="Tools included, scroll sideways">
-        <button type="button" class="card tool" data-shot="assets/tool-o4c.webp" data-name="O4C (Outliers 4 Creators)" aria-label="Show O4C (Outliers 4 Creators) screenshot"><span class="hot">🔥 Popular</span><span class="logo o4c" aria-hidden="true"><img src="assets/logo-o4c.webp" alt="" width="24" height="28"></span><span class="tt"><b>O4C <i class="aka">· Outliers 4 Creators</i></b><span>Outlier score, rank and views per hour on every YouTube video you browse.</span></span><span class="tag">Browser extension</span><span class="hold" aria-hidden="true"></span></button>
-        <button type="button" class="card tool" data-shot="assets/tool-outlier-finder.webp" data-name="Outlier Finder" aria-label="Show Outlier Finder screenshot"><span class="logo" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#f5f5f7" stroke-width="1.9"><path d="M4 19l5-6 4 3 7-9"/><circle cx="20" cy="7" r="1.5" fill="#f5f5f7"/></svg></span><span class="tt"><b>Outlier Finder</b><span>Small channels whose videos are far beating their own average, from every niche.</span></span><span class="tag">Idea finder · weekly</span><span class="hold" aria-hidden="true"></span></button>
-        <button type="button" class="card tool" data-shot="assets/tool-niche-outliers.webp" data-name="Niche Outliers" aria-label="Show Niche Outliers screenshot"><span class="logo" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#f5f5f7" stroke-width="1.9"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5M11 8v6M8 11h6"/></svg></span><span class="tt"><b>Niche Outliers</b><span>Videos in your niche that are taking off, each with an idea for your own version.</span></span><span class="tag">Idea finder · daily</span><span class="hold" aria-hidden="true"></span></button>
-        <button type="button" class="card tool" data-shot="assets/tool-competitor-finder.webp" data-name="Competitor Finder" aria-label="Show Competitor Finder screenshot"><span class="logo" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#f5f5f7" stroke-width="1.9"><circle cx="8" cy="9" r="3"/><circle cx="16" cy="9" r="3"/><path d="M3 19c1-3 3-4 5-4s4 1 5 4M11 19c1-3 3-4 5-4s4 1 5 4"/></svg></span><span class="tt"><b>Competitor Finder</b><span>Channels in your niche with a video taking off right now, and which ones you compete with.</span></span><span class="tag">Tracker · weekly</span><span class="hold" aria-hidden="true"></span></button>
-        <button type="button" class="card tool" data-shot="assets/tool-title-format-tracker.webp" data-name="Title Format Tracker" aria-label="Show Title Format Tracker screenshot"><span class="logo" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#f5f5f7" stroke-width="1.9"><path d="M5 6h14M5 12h9M5 18h11"/></svg></span><span class="tt"><b>Title Format Tracker</b><span>Title shapes that work on any topic, and how each one performs.</span></span><span class="tag">Tracker · daily</span><span class="hold" aria-hidden="true"></span></button>
-        <button type="button" class="card tool" data-shot="assets/tool-tracker-feed.webp" data-name="Tracker Feed" aria-label="Show Tracker Feed screenshot"><span class="logo" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#f5f5f7" stroke-width="1.9"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8M10 9l5 3-5 3z"/></svg></span><span class="tt"><b>Tracker Feed</b><span>What's working in your niche, straight from YouTube's home feed.</span></span><span class="tag">Tracker · daily</span><span class="hold" aria-hidden="true"></span></button>
-        <button type="button" class="card tool" data-shot="assets/tool-news-tracker.webp" data-name="News Tracker" aria-label="Show News Tracker screenshot"><span class="logo" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#f5f5f7" stroke-width="1.9"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10 21h4"/></svg></span><span class="tt"><b>News Tracker</b><span>Hear about creator news and drama within the hour it breaks.</span></span><span class="tag">Tracker · hourly</span><span class="hold" aria-hidden="true"></span></button>
-        <button type="button" class="card tool" data-shot="assets/tool-gta-6-news.webp" data-name="GTA 6 News" aria-label="Show GTA 6 News screenshot"><span class="logo" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#f5f5f7" stroke-width="1.9"><path d="M4 18V8l8-4 8 4v10"/><path d="M8 18v-6h8v6M2 18h20"/></svg></span><span class="tt"><b>GTA 6 News</b><span>Every official GTA 6 announcement and trailer, the hour it drops.</span></span><span class="tag">Tracker · hourly</span><span class="hold" aria-hidden="true"></span></button>
-        <button type="button" class="card tool" data-shot="assets/tool-strategist-digest.webp" data-name="Strategist Digest" aria-label="Show Strategist Digest screenshot"><span class="logo" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#f5f5f7" stroke-width="1.9"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4M9 12h7M9 16h5"/></svg></span><span class="tt"><b>Strategist Digest</b><span>New advice from the YouTube strategists you follow, collected in one doc.</span></span><span class="tag">Digest</span><span class="hold" aria-hidden="true"></span></button>
-      </div></div>
-      <div class="rail-ctrl"><button type="button" id="rail-prev" aria-label="Previous tools"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><button type="button" id="rail-next" aria-label="More tools"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button></div>
+
+      <div class="tools-tabs" role="group" aria-label="Filter included tools">
+        <button type="button" class="tools-tab" data-cat="all" aria-pressed="true">All tools <span class="cnt">9</span></button>
+        <button type="button" class="tools-tab" data-cat="ideas" aria-pressed="false">Outliers &amp; Ideas <span class="cnt">3</span></button>
+        <button type="button" class="tools-tab" data-cat="trackers" aria-pressed="false">Channel Trackers <span class="cnt">3</span></button>
+        <button type="button" class="tools-tab" data-cat="news" aria-pressed="false">News &amp; Strategy <span class="cnt">3</span></button>
+      </div>
+
+      <div class="tools-grid" id="tools-grid">
+        <button type="button" class="tcard" data-cat="ideas" data-shot="assets/tool-o4c.webp" data-name="O4C (Outliers 4 Creators)" data-desc="Outlier score, rank and views per hour on every YouTube video you browse.">
+          <div class="tcard-shot">
+            <span class="tcard-hot">Popular</span>
+            <span class="tcard-zoom" aria-hidden="true">Preview ↗</span>
+            <img src="assets/tool-o4c.webp" alt="O4C Outliers 4 Creators screenshot" loading="lazy">
+          </div>
+          <div class="tcard-body">
+            <div class="tcard-head">
+              <span class="tcard-icon" aria-hidden="true"><img src="assets/logo-o4c.webp" alt="" width="24" height="28"></span>
+              <span class="tcard-title"><b>O4C</b><i class="aka">Outliers 4 Creators</i></span>
+            </div>
+            <span class="tcard-desc">Outlier score, rank and views per hour on every YouTube video you browse.</span>
+            <div class="tcard-foot"><span class="tcard-tag">Browser extension</span><span class="tcard-open">Inspect →</span></div>
+          </div>
+        </button>
+
+        <button type="button" class="tcard" data-cat="ideas" data-shot="assets/tool-outlier-finder.webp" data-name="Outlier Finder" data-desc="Small channels whose videos are far beating their own average, from every niche.">
+          <div class="tcard-shot">
+            <span class="tcard-zoom" aria-hidden="true">Preview ↗</span>
+            <img src="assets/tool-outlier-finder.webp" alt="Outlier Finder screenshot" loading="lazy">
+          </div>
+          <div class="tcard-body">
+            <div class="tcard-head">
+              <span class="tcard-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#f5f5f7" stroke-width="1.9"><path d="M4 19l5-6 4 3 7-9"/><circle cx="20" cy="7" r="1.5" fill="#f5f5f7"/></svg></span>
+              <span class="tcard-title"><b>Outlier Finder</b><i class="aka">Cross-niche breakout videos</i></span>
+            </div>
+            <span class="tcard-desc">Small channels whose videos are far beating their own average, from every niche.</span>
+            <div class="tcard-foot"><span class="tcard-tag">Idea finder · weekly</span><span class="tcard-open">Inspect →</span></div>
+          </div>
+        </button>
+
+        <button type="button" class="tcard" data-cat="ideas" data-shot="assets/tool-niche-outliers.webp" data-name="Niche Outliers" data-desc="Videos in your niche that are taking off, each with an idea for your own version.">
+          <div class="tcard-shot">
+            <span class="tcard-zoom" aria-hidden="true">Preview ↗</span>
+            <img src="assets/tool-niche-outliers.webp" alt="Niche Outliers screenshot" loading="lazy">
+          </div>
+          <div class="tcard-body">
+            <div class="tcard-head">
+              <span class="tcard-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#f5f5f7" stroke-width="1.9"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5M11 8v6M8 11h6"/></svg></span>
+              <span class="tcard-title"><b>Niche Outliers</b><i class="aka">Tailored to your channel</i></span>
+            </div>
+            <span class="tcard-desc">Videos in your niche that are taking off, each with an idea for your own version.</span>
+            <div class="tcard-foot"><span class="tcard-tag">Idea finder · daily</span><span class="tcard-open">Inspect →</span></div>
+          </div>
+        </button>
+
+        <button type="button" class="tcard" hidden data-cat="trackers" data-shot="assets/tool-competitor-finder.webp" data-name="Competitor Finder" data-desc="Channels in your niche with a video taking off right now, and which ones you compete with.">
+          <div class="tcard-shot">
+            <span class="tcard-zoom" aria-hidden="true">Preview ↗</span>
+            <img src="assets/tool-competitor-finder.webp" alt="Competitor Finder screenshot" loading="lazy">
+          </div>
+          <div class="tcard-body">
+            <div class="tcard-head">
+              <span class="tcard-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#f5f5f7" stroke-width="1.9"><circle cx="8" cy="9" r="3"/><circle cx="16" cy="9" r="3"/><path d="M3 19c1-3 3-4 5-4s4 1 5 4M11 19c1-3 3-4 5-4s4 1 5 4"/></svg></span>
+              <span class="tcard-title"><b>Competitor Finder</b><i class="aka">Live niche radar</i></span>
+            </div>
+            <span class="tcard-desc">Channels in your niche with a video taking off right now, and which ones you compete with.</span>
+            <div class="tcard-foot"><span class="tcard-tag">Tracker · weekly</span><span class="tcard-open">Inspect →</span></div>
+          </div>
+        </button>
+
+        <button type="button" class="tcard" hidden data-cat="trackers" data-shot="assets/tool-title-format-tracker.webp" data-name="Title Format Tracker" data-desc="Title shapes that work on any topic, and how each one performs.">
+          <div class="tcard-shot">
+            <span class="tcard-zoom" aria-hidden="true">Preview ↗</span>
+            <img src="assets/tool-title-format-tracker.webp" alt="Title Format Tracker screenshot" loading="lazy">
+          </div>
+          <div class="tcard-body">
+            <div class="tcard-head">
+              <span class="tcard-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#f5f5f7" stroke-width="1.9"><path d="M5 6h14M5 12h9M5 18h11"/></svg></span>
+              <span class="tcard-title"><b>Title Format Tracker</b><i class="aka">Proven title templates</i></span>
+            </div>
+            <span class="tcard-desc">Title shapes that work on any topic, and how each one performs across small channels.</span>
+            <div class="tcard-foot"><span class="tcard-tag">Tracker · daily</span><span class="tcard-open">Inspect →</span></div>
+          </div>
+        </button>
+
+        <button type="button" class="tcard" hidden data-cat="trackers" data-shot="assets/tool-tracker-feed.webp" data-name="Tracker Feed" data-desc="What's working in your niche, straight from YouTube's home feed.">
+          <div class="tcard-shot">
+            <span class="tcard-zoom" aria-hidden="true">Preview ↗</span>
+            <img src="assets/tool-tracker-feed.webp" alt="Tracker Feed screenshot" loading="lazy">
+          </div>
+          <div class="tcard-body">
+            <div class="tcard-head">
+              <span class="tcard-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#f5f5f7" stroke-width="1.9"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8M10 9l5 3-5 3z"/></svg></span>
+              <span class="tcard-title"><b>Tracker Feed</b><i class="aka">Home feed intelligence</i></span>
+            </div>
+            <span class="tcard-desc">What's working in your niche right now, pulled straight from YouTube's home feed.</span>
+            <div class="tcard-foot"><span class="tcard-tag">Tracker · daily</span><span class="tcard-open">Inspect →</span></div>
+          </div>
+        </button>
+
+        <button type="button" class="tcard" hidden data-cat="news" data-shot="assets/tool-news-tracker.webp" data-name="News Tracker" data-desc="Hear about creator news and drama within the hour it breaks.">
+          <div class="tcard-shot">
+            <span class="tcard-zoom" aria-hidden="true">Preview ↗</span>
+            <img src="assets/tool-news-tracker.webp" alt="News Tracker screenshot" loading="lazy">
+          </div>
+          <div class="tcard-body">
+            <div class="tcard-head">
+              <span class="tcard-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#f5f5f7" stroke-width="1.9"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10 21h4"/></svg></span>
+              <span class="tcard-title"><b>News Tracker</b><i class="aka">Breaking creator stories</i></span>
+            </div>
+            <span class="tcard-desc">Hear about creator news and drama within the hour it breaks so you publish first.</span>
+            <div class="tcard-foot"><span class="tcard-tag">Tracker · hourly</span><span class="tcard-open">Inspect →</span></div>
+          </div>
+        </button>
+
+        <button type="button" class="tcard" hidden data-cat="news" data-shot="assets/tool-gta-6-news.webp" data-name="GTA 6 News" data-desc="Every official GTA 6 announcement and trailer, the hour it drops.">
+          <div class="tcard-shot">
+            <span class="tcard-zoom" aria-hidden="true">Preview ↗</span>
+            <img src="assets/tool-gta-6-news.webp" alt="GTA 6 News screenshot" loading="lazy">
+          </div>
+          <div class="tcard-body">
+            <div class="tcard-head">
+              <span class="tcard-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#f5f5f7" stroke-width="1.9"><path d="M4 18V8l8-4 8 4v10"/><path d="M8 18v-6h8v6M2 18h20"/></svg></span>
+              <span class="tcard-title"><b>GTA 6 News</b><i class="aka">Instant Rockstar alerts</i></span>
+            </div>
+            <span class="tcard-desc">Every official GTA 6 announcement, leak check, and trailer the hour it drops.</span>
+            <div class="tcard-foot"><span class="tcard-tag">Tracker · hourly</span><span class="tcard-open">Inspect →</span></div>
+          </div>
+        </button>
+
+        <button type="button" class="tcard" hidden data-cat="news" data-shot="assets/tool-strategist-digest.webp" data-name="Strategist Digest" data-desc="New advice from the YouTube strategists you follow, collected in one doc.">
+          <div class="tcard-shot">
+            <span class="tcard-zoom" aria-hidden="true">Preview ↗</span>
+            <img src="assets/tool-strategist-digest.webp" alt="Strategist Digest screenshot" loading="lazy">
+          </div>
+          <div class="tcard-body">
+            <div class="tcard-head">
+              <span class="tcard-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#f5f5f7" stroke-width="1.9"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4M9 12h7M9 16h5"/></svg></span>
+              <span class="tcard-title"><b>Strategist Digest</b><i class="aka">Curated YouTube strategy</i></span>
+            </div>
+            <span class="tcard-desc">New advice from the top YouTube strategists you follow, collected in one clean doc.</span>
+            <div class="tcard-foot"><span class="tcard-tag">Digest</span><span class="tcard-open">Inspect →</span></div>
+          </div>
+        </button>
+      </div>
+
+      <div class="tools-more-wrap">
+        <button type="button" class="tools-more-btn" id="tools-more" aria-expanded="false" aria-controls="tools-grid">
+          <span id="tools-more-label">Show all 9 tools</span>
+          <span class="sub-cnt" id="tools-more-cnt">+6 more</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+      </div>
     </section>
 
-    <!-- PRICE -->
-    <section id="price" class="last" aria-labelledby="price-title">
+    <!-- COST COMPARISON -->
+    <section id="compare" class="sec-below" aria-labelledby="compare-title">
       <div class="head">
+        <span class="kicker-pill">Cost comparison</span>
+        <h2 class="title" id="compare-title">What a team costs, <em class="s">next to Dark Studio.</em></h2>
+        <p class="lead">Every role you'd normally hire freelancers for — unified in one flat membership.</p>
+      </div>
+
+      <div class="vs-switch-wrap">
+        <div class="vs-switch" role="group" aria-label="Show costs">
+          <button type="button" data-per="video" aria-pressed="true">Per video</button>
+          <button type="button" data-per="month" aria-pressed="false">Per month</button>
+        </div>
+      </div>
+
+      <div class="cmp-grid">
+        <article class="cmp-card them">
+          <div class="cmp-head">
+            <h3>Hiring a team</h3>
+            <span class="pill">6 separate costs</span>
+          </div>
+          <div class="cmp-price">
+            <b class="num" data-video="$1,300+" data-month="$5,200+">$1,300+</b>
+            <span data-video="a video" data-month="a month">a video</span>
+          </div>
+          <ul class="cmp-list">
+            <li><span>Video editor</span><span class="val num" data-video="$500+" data-month="$2,000+">$500+</span></li>
+            <li><span>Script writer</span><span class="val num" data-video="$300+" data-month="$1,200+">$300+</span></li>
+            <li><span>Thumbnail artist</span><span class="val num" data-video="$100+" data-month="$400+">$100+</span></li>
+            <li><span>Researcher</span><span class="val num" data-video="$150+" data-month="$600+">$150+</span></li>
+            <li><span>Channel director</span><span class="val num" data-video="$250+" data-month="$1,000+">$250+</span></li>
+            <li><span>Adobe apps</span><span class="val num" data-video="$18" data-month="$70">$18</span></li>
+          </ul>
+          <p class="cmp-foot">Plus managing freelancers, revision delays, and inconsistent quality.</p>
+        </article>
+
+        <article class="cmp-card us">
+          <div class="cmp-head">
+            <h3>Dark Studio</h3>
+            <span class="cmp-save">Save 98%</span>
+          </div>
+          <div class="cmp-price">
+            <b class="num" data-video="$14" data-month="$57">$14</b>
+            <span data-video="a video" data-month="a month">a video</span>
+          </div>
+          <ul class="cmp-list">
+            <li><span>Automated video editing</span><span class="inc"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>Included</span></li>
+            <li><span>Research &amp; script writing</span><span class="inc"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>Included</span></li>
+            <li><span>Thumbnail workflow</span><span class="inc"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>Included</span></li>
+            <li><span>Outlier &amp; niche research</span><span class="inc"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>Included</span></li>
+            <li><span>End-to-end production system</span><span class="inc"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>Included</span></li>
+            <li><span>Cloud renders + all 9 tools</span><span class="inc"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>Included</span></li>
+          </ul>
+          <p class="cmp-foot" data-video="$57 a month total. Runs on the Claude plan you already pay for." data-month="Flat monthly membership. Runs on the Claude plan you already pay for.">$57 a month total. Runs on the Claude plan you already pay for.</p>
+        </article>
+      </div>
+      <p class="cmp-note" data-video="Per video, making four a month. Adobe apps are Premiere Pro, After Effects and Audition." data-month="Based on making four videos a month. Adobe apps are Premiere Pro, After Effects and Audition.">Per video, making four a month. Adobe apps are Premiere Pro, After Effects and Audition.</p>
+    </section>
+
+    <!-- PRICING -->
+    <section id="price" class="sec-below" aria-labelledby="price-title">
+      <div class="head">
+        <span class="kicker-pill"><span class="dot-g" aria-hidden="true"></span>All-access membership</span>
         <h2 class="title" id="price-title">Make your first video <em class="s">tonight.</em></h2>
         <p class="lead">Dark Mobile hit YouTube's monetization requirements in 8 days and has 3.4M views, all made this way.</p>
       </div>
-      <div class="plans">
-        <div class="card plan">
-          <div class="plan-buy">
+
+      <div class="offer-card">
+        <div class="offer-buy">
+          <span class="offer-lock"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Lock in today's founding rate</span>
           <h3>Dark Studio</h3>
-          <div class="amount"><b class="num">$57</b><span>a month</span></div>
+          <div class="offer-price"><b class="num">$57</b><span>/ month</span></div>
+          <p class="offer-sub">Join now to lock in your monthly rate permanently. Price goes up as more creators join.</p>
           <a class="join" href="https://www.skool.com/dark-academy-9467/about">Get started for $57 a month</a>
-          <p class="plan-small">Your first payment back within 7 days if it's not for you. Cancel anytime.</p>
-          </div>
+          <p class="offer-safe"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg>7-day money-back guarantee · Cancel anytime</p>
+        </div>
+        <div class="offer-list">
+          <span class="offer-list-title">Everything included on day one</span>
           <ul>
-          <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span>Finished videos without editing them yourself</span></li>
-          <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span>Video ideas that are already working on YouTube, found for you</span></li>
-          <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span>Help from me every day, plus lessons</span></li>
-          <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span>Long videos rendered in hours, while your PC stays free</span></li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span>Finished faceless videos without editing them yourself</span></li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span>All live styles included, plus new styles as they launch</span></li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span>Video ideas already working on YouTube, found for you</span></li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span>All 9 outlier finders, niche trackers, and O4C extension</span></li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span>Long videos rendered in hours while your PC stays free</span></li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span>Daily direct help from me inside Dark Academy, plus lessons</span></li>
           </ul>
         </div>
       </div>
-      <div class="price-more">
-        <div class="vs-wrap">
-          <div class="sec-head">
-          <h3 class="sub">What it costs</h3>
-          <p>What a team costs next to Dark Studio.</p>
-          <div class="vs-switch" role="group" aria-label="Show costs">
-            <button type="button" data-per="video" aria-pressed="true">Per video</button>
-            <button type="button" data-per="month" aria-pressed="false">Per month</button>
-          </div>
-          </div>
-          <div>
-          <div class="vs">
-            <div class="card vs-them">
-              <h4>Hiring a team</h4>
-              <div class="vs-amt"><b class="num" data-video="$1,300+" data-month="$5,200+">$1,300+</b><span class="" data-video="a video" data-month="a month">a video</span></div>
-              <ul>
-              <li><span>Video editor</span><span class="num" data-video="$500+" data-month="$2,000+">$500+</span></li>
-              <li><span>Script writer</span><span class="num" data-video="$300+" data-month="$1,200+">$300+</span></li>
-              <li><span>Thumbnail artist</span><span class="num" data-video="$100+" data-month="$400+">$100+</span></li>
-              <li><span>Researcher</span><span class="num" data-video="$150+" data-month="$600+">$150+</span></li>
-              <li><span>Channel director</span><span class="num" data-video="$250+" data-month="$1,000+">$250+</span></li>
-              <li><span>Adobe apps</span><span class="num" data-video="$18" data-month="$70">$18</span></li>
-              </ul>
-            </div>
-            <div class="card vs-us">
-              <h4>Dark Studio</h4>
-              <div class="vs-amt"><b class="num" data-video="$14" data-month="$57">$14</b><span class="" data-video="a video" data-month="a month">a video</span></div>
-              <p class="" data-video="$57 a month. Every one of these jobs, included." data-month="Every one of these jobs, included.">$57 a month. Every one of these jobs, included.</p>
-            </div>
-          </div>
-          <p class="vs-note" data-video="Per video, making four a month. Adobe apps are Premiere Pro, After Effects and Audition." data-month="Making four videos a month. Adobe apps are Premiere Pro, After Effects and Audition.">Per video, making four a month. Adobe apps are Premiere Pro, After Effects and Audition.</p>
-          </div>
+
+      <div class="trust-strip">
+        <div class="trust-item">
+          <div class="trust-item-head"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg>7-day refund guarantee</div>
+          <p>Your first payment back within 7 days if Dark Studio isn't right for your channel.</p>
         </div>
-        <div class="qs">
-          <div class="sec-head">
-          <h3 class="sub">Questions</h3>
-          <p>Short answers about the price, refunds and what you need.</p>
-          </div>
-          <div>
-          <details open><summary>Is it worth it?</summary><p>Our own channel hit YouTube's monetization requirements in 8 days making videos this way.</p></details>
-          <details><summary>Can I get my money back?</summary><p>Yes. Your first payment back within 7 days if it's not for you.</p></details>
-          <details><summary>What if I forget to cancel?</summary><p>Cancel anytime from your Skool account. No contract and no fee to leave.</p></details>
-          <details><summary>Do I need to know how to edit?</summary><p>No. Dark Studio plans, writes, voices and edits the video. You approve each step.</p></details>
-          <details><summary>What else do I need?</summary><p>A Claude plan. Dark Studio runs on the one you already pay for.</p></details>
-          </div>
+        <div class="trust-item">
+          <div class="trust-item-head"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9 9l6 6M15 9l-6 6"/></svg>Cancel anytime</div>
+          <p>Cancel in one click from your Skool account. Zero contracts and zero exit fees.</p>
         </div>
-        <div class="final">
-          <a class="join" href="https://www.skool.com/dark-academy-9467/about">Get started for $57 a month</a>
-          <p class="lockline lock-small"><svg class="lk" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Join now to lock in today's price. It goes up as more creators join.<svg class="lk" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></p>
-          <p class="safe2"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg>Your first payment back within 7 days if it's not for you</p>
+        <div class="trust-item">
+          <div class="trust-item-head"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>Runs on your Claude plan</div>
+          <p>No extra AI markups. Connects directly to the Claude subscription you already pay for.</p>
         </div>
       </div>
     </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="sec-below" aria-labelledby="faq-title">
+      <div class="head">
+        <span class="kicker-pill">FAQ</span>
+        <h2 class="title" id="faq-title">Common <em class="s">questions.</em></h2>
+        <p class="lead">Short answers about the price, refunds, and what you need to get started.</p>
+      </div>
+      <div class="faq-list">
+        <details open><summary>Is it worth it?</summary><p>Our own channel hit YouTube's monetization requirements in 8 days making videos this way.</p></details>
+        <details><summary>Can I get my money back?</summary><p>Yes. Your first payment back within 7 days if it's not for you.</p></details>
+        <details><summary>What if I forget to cancel?</summary><p>Cancel anytime from your Skool account. No contract and no fee to leave.</p></details>
+        <details><summary>Do I need to know how to edit?</summary><p>No. Dark Studio plans, writes, voices and edits the video. You approve each step.</p></details>
+        <details><summary>What else do I need?</summary><p>A Claude plan. Dark Studio runs on the one you already pay for.</p></details>
+      </div>
+    </section>
+
+    <!-- FINAL CTA -->
+    <div class="final-banner">
+      <h2>Ready to ship your first <em class="s">video tonight?</em></h2>
+      <p class="lead">Join now to lock in $57 a month before the price goes up as more creators join.</p>
+      <a class="join" href="https://www.skool.com/dark-academy-9467/about">Get started for $57 a month</a>
+      <div class="final-meta">
+        <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Price locked when you join</span>
+        <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg>7-day money-back guarantee</span>
+      </div>
+    </div>
   </div>
 </main>
-<dialog class="shotbox" id="shotbox" aria-labelledby="shotname"><div class="frame"><div class="bar"><span id="shotname"></span><button type="button" class="x" id="shotclose" aria-label="Close"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><img id="shotimg" alt=""></div></dialog>
+
+<dialog class="shotbox" id="shotbox" aria-labelledby="shotname">
+  <div class="frame">
+    <div class="bar">
+      <div class="bar-info">
+        <b id="shotname"></b>
+        <span id="shotdesc"></span>
+      </div>
+      <div class="bar-actions">
+        <span class="bar-count" id="shotcount"></span>
+        <button type="button" class="sbtn" id="shotprev" aria-label="Previous tool"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+        <button type="button" class="sbtn" id="shotnext" aria-label="Next tool"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+        <button type="button" class="sbtn" id="shotclose" aria-label="Close"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      </div>
+    </div>
+    <img id="shotimg" alt="">
+  </div>
+</dialog>
 
 <footer class="site">
   <div class="wrap">
-    <a class="brand foot-brand" href="#top"><img class="dlogo" src="assets/logo-d.png" alt="" width="20" height="23">Dark Studio</a>
-    <nav aria-label="Legal"><a href="https://app.getdarkstudio.com/privacy">Privacy Policy</a></nav>
-    <p>Dark Studio is an independent product, not affiliated with or endorsed by YouTube, Google or Anthropic. Results shown are the owner's own channels; what members get depends on their own work. 18 and over.</p>
+    <div class="foot-top">
+      <a class="brand foot-brand" href="#top"><img class="dlogo" src="assets/logo-d.png" alt="" width="20" height="23">Dark Studio</a>
+      <nav aria-label="Footer navigation">
+        <a href="#results">Results</a>
+        <a href="#edits">Edits</a>
+        <a href="#styles">Styles</a>
+        <a href="#different">Features</a>
+        <a href="#tools">Tools</a>
+        <a href="#compare">Compare</a>
+        <a href="#price">Pricing</a>
+        <a href="#faq">FAQ</a>
+        <a href="https://app.getdarkstudio.com/privacy">Privacy Policy</a>
+      </nav>
+    </div>
+    <p class="foot-legal">Dark Studio is an independent product, not affiliated with or endorsed by YouTube, Google or Anthropic. Results shown are the owner's own channels; what members get depends on their own work. 18 and over.</p>
   </div>
 </footer>
 
@@ -1120,59 +2397,137 @@ main { position: relative; }
 </script>
 
 <script>
+// Tools consolidated 3-card view + Show more + category filter + navigable lightbox
 (function () {
-  var rail = document.getElementById('tools-rail');
-  var prev = document.getElementById('rail-prev');
-  var next = document.getElementById('rail-next');
-  if (!rail || !prev || !next) return;
-  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  function step() { var c = rail.querySelector('.tool'); return c ? c.getBoundingClientRect().width + 16 : 296; }
-  function update() {
-    prev.disabled = rail.scrollLeft <= 4;
-    next.disabled = rail.scrollLeft + rail.clientWidth >= rail.scrollWidth - 4;
+  var tabs = document.querySelectorAll('.tools-tab');
+  var cards = Array.prototype.slice.call(document.querySelectorAll('.tcard'));
+  var moreBtn = document.getElementById('tools-more');
+  var moreLabel = document.getElementById('tools-more-label');
+  var moreCnt = document.getElementById('tools-more-cnt');
+  var box = document.getElementById('shotbox');
+  var img = document.getElementById('shotimg');
+  var nm = document.getElementById('shotname');
+  var desc = document.getElementById('shotdesc');
+  var cnt = document.getElementById('shotcount');
+  var prevBtn = document.getElementById('shotprev');
+  var nextBtn = document.getElementById('shotnext');
+  var closeBtn = document.getElementById('shotclose');
+
+  var currentCat = 'all';
+  var expanded = false;
+
+  function applyToolsView() {
+    var shown = 0;
+    cards.forEach(function (c, i) {
+      if (currentCat === 'all') {
+        var isVisible = expanded || i < 3;
+        c.hidden = !isVisible;
+        if (isVisible) shown++;
+      } else {
+        var match = c.dataset.cat === currentCat;
+        c.hidden = !match;
+        if (match) shown++;
+      }
+    });
+    if (moreBtn) {
+      moreBtn.hidden = currentCat !== 'all';
+      moreBtn.setAttribute('aria-expanded', String(expanded));
+      if (moreLabel) moreLabel.textContent = expanded ? 'Show fewer tools' : 'Show all 9 tools';
+      if (moreCnt) {
+        moreCnt.textContent = expanded ? 'Showing 9' : '+6 more';
+      }
+    }
   }
-  prev.addEventListener('click', function () { rail.scrollBy({ left: -step(), behavior: reduce ? 'auto' : 'smooth' }); });
-  next.addEventListener('click', function () { rail.scrollBy({ left: step(), behavior: reduce ? 'auto' : 'smooth' }); });
-  rail.addEventListener('scroll', update, { passive: true });
-  window.addEventListener('resize', update);
-  update();
+
+  tabs.forEach(function (tab) {
+    tab.addEventListener('click', function () {
+      currentCat = tab.dataset.cat;
+      tabs.forEach(function (t) { t.setAttribute('aria-pressed', String(t === tab)); });
+      applyToolsView();
+    });
+  });
+
+  if (moreBtn) {
+    moreBtn.addEventListener('click', function () {
+      expanded = !expanded;
+      applyToolsView();
+    });
+  }
+
+  applyToolsView();
+
+  if (!box || !box.showModal) return;
+  var visibleCards = cards, activeIdx = 0;
+
+  function renderModal(idx) {
+    if (!visibleCards.length) return;
+    activeIdx = (idx + visibleCards.length) % visibleCards.length;
+    var b = visibleCards[activeIdx];
+    img.src = b.dataset.shot;
+    img.alt = b.dataset.name + ' screenshot';
+    nm.textContent = b.dataset.name;
+    desc.textContent = b.dataset.desc || '';
+    cnt.textContent = (activeIdx + 1) + ' / ' + visibleCards.length;
+  }
+
+  cards.forEach(function (b) {
+    b.addEventListener('click', function () {
+      visibleCards = cards.filter(function (c) { return !c.hidden; });
+      renderModal(Math.max(0, visibleCards.indexOf(b)));
+      box.showModal();
+    });
+  });
+
+  prevBtn.addEventListener('click', function () { renderModal(activeIdx - 1); });
+  nextBtn.addEventListener('click', function () { renderModal(activeIdx + 1); });
+  closeBtn.addEventListener('click', function () { box.close(); });
+  box.addEventListener('click', function (e) { if (e.target === box) box.close(); });
+  box.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowLeft') { e.preventDefault(); renderModal(activeIdx - 1); }
+    else if (e.key === 'ArrowRight') { e.preventDefault(); renderModal(activeIdx + 1); }
+  });
 })();
 </script>
 
 <script>
+// Feature stages: multi-language wave + active chip highlight, and cloud render race
 (function () {
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  // languages
   var stage = document.getElementById('dubstage'), wave = document.getElementById('dubwave'), word = document.getElementById('dubword');
   if (stage && wave && word) {
-    for (var i = 0; i < 18; i++) { var b = document.createElement('i'); b.style.animationDelay = (i * 70 % 600) + 'ms'; wave.appendChild(b); }
-    var words = ['Hello', 'Hola', 'Olá', 'Bonjour', 'Hallo', 'Namaste', 'Konnichiwa'];
-    var cards = stage.querySelectorAll('.lang'), k = 0, timer = null;
-    function next() {
-      if (document.hidden) return;
-      k = (k + 1) % words.length;
+    for (var i = 0; i < 16; i++) { var b = document.createElement('i'); b.style.animationDelay = (i * 75 % 600) + 'ms'; wave.appendChild(b); }
+    var words = ['Hola', 'Olá', 'Bonjour', 'Hallo', 'Namaste', 'Konnichiwa'];
+    var chips = stage.querySelectorAll('.lang'), k = 0, timer = null;
+    function show(idx) {
+      chips.forEach(function (c, j) { c.classList.toggle('lit', j === idx); });
       while (word.children.length > 1) word.lastElementChild.remove();
       var cur = word.firstElementChild;
       cur.className = 'out';
-      setTimeout(function () { cur.textContent = words[k]; cur.style.transition = 'none'; cur.className = 'in'; void cur.offsetWidth; cur.style.transition = ''; cur.className = ''; }, 300);
-      if (k > 0 && cards[k - 1]) cards[k - 1].classList.add('lit');
+      setTimeout(function () { cur.textContent = words[idx]; cur.style.transition = 'none'; cur.className = 'in'; void cur.offsetWidth; cur.style.transition = ''; cur.className = ''; }, 260);
     }
     function start() {
       stage.classList.add('on');
-      if (reduce) { cards.forEach(function (c) { c.classList.add('lit'); }); return; }
-      if (!timer) timer = setInterval(next, 1400);
+      if (reduce) { chips.forEach(function (c) { c.classList.add('lit'); }); return; }
+      if (!timer) {
+        show(0);
+        timer = setInterval(function () {
+          if (document.hidden) return;
+          k = (k + 1) % words.length;
+          show(k);
+        }, 1600);
+      }
     }
     if ('IntersectionObserver' in window) {
-      new IntersectionObserver(function (es, o) { es.forEach(function (e) { if (e.isIntersecting) { start(); o.disconnect(); } }); }, { threshold: 0.35 }).observe(stage);
+      new IntersectionObserver(function (es, o) { es.forEach(function (e) { if (e.isIntersecting) { start(); o.disconnect(); } }); }, { threshold: 0.3 }).observe(stage);
     } else { start(); }
   }
-  // render race
+
   var card = document.getElementById('racecard');
   var fb = document.getElementById('fastbar'), sb = document.getElementById('slowbar'), fp = document.getElementById('fastpct'), sp = document.getElementById('slowpct');
   if (card && fb && sb) {
     function run() {
       if (reduce) { fb.style.width = '100%'; fp.textContent = 'Done'; sb.style.width = '16%'; sp.textContent = '16%'; return; }
-      var t0 = null, dur = 2600;
+      var t0 = null, dur = 2400;
       function f(ts) {
         if (!t0) t0 = ts; var x = Math.min(1, (ts - t0) / dur), e = 1 - Math.pow(1 - x, 3);
         fb.style.width = (e * 100) + '%'; fp.textContent = x < 1 ? Math.round(e * 100) + '%' : 'Done';
@@ -1182,44 +2537,9 @@ main { position: relative; }
       requestAnimationFrame(f);
     }
     if ('IntersectionObserver' in window) {
-      new IntersectionObserver(function (es, o) { es.forEach(function (e) { if (e.isIntersecting) { run(); o.disconnect(); } }); }, { threshold: 0.5 }).observe(card);
+      new IntersectionObserver(function (es, o) { es.forEach(function (e) { if (e.isIntersecting) { run(); o.disconnect(); } }); }, { threshold: 0.4 }).observe(card);
     } else { run(); }
   }
-})();
-</script>
-
-<script>
-(function () {
-  var box = document.getElementById('shotbox'), img = document.getElementById('shotimg'), nm = document.getElementById('shotname');
-  if (!box || !box.showModal) return;
-  document.querySelectorAll('button.tool').forEach(function (b) {
-    b.addEventListener('click', function () { hidePeek(); img.src = b.dataset.shot; img.alt = b.dataset.name + ' in action'; nm.textContent = b.dataset.name; box.showModal(); });
-    b.addEventListener('pointerenter', function (ev) {
-      if (ev.pointerType !== 'mouse') return;
-      b.classList.add('holding');
-      timer = setTimeout(function () { showPeek(b); }, 900);
-    });
-    b.addEventListener('pointerleave', function () { b.classList.remove('holding'); delete b.dataset.peeked; hidePeek(); });
-  });
-  var peek = document.createElement('div'); peek.className = 'peek'; peek.setAttribute('aria-hidden', 'true');
-  peek.innerHTML = '<b></b><img alt="">'; document.body.appendChild(peek);
-  var timer = null;
-  function showPeek(b) {
-    b.dataset.peeked = '1';
-    peek.querySelector('b').textContent = b.dataset.name;
-    var pi = peek.querySelector('img'); pi.src = b.dataset.shot;
-    var place = function () {
-      var r = b.getBoundingClientRect(), w = peek.offsetWidth, h = peek.offsetHeight, vw = window.innerWidth;
-      var x = Math.min(Math.max(12, r.left + r.width / 2 - w / 2), vw - w - 12);
-      var y = r.top - h - 14; if (y < 12) y = Math.min(r.bottom + 14, window.innerHeight - h - 12);
-      peek.style.left = x + 'px'; peek.style.top = y + 'px'; peek.classList.add('on');
-    };
-    if (pi.complete) place(); else pi.onload = place;
-  }
-  function hidePeek() { clearTimeout(timer); peek.classList.remove('on'); }
-  window.addEventListener('scroll', hidePeek, { passive: true });
-  document.getElementById('shotclose').addEventListener('click', function () { box.close(); });
-  box.addEventListener('click', function (e) { if (e.target === box) box.close(); });
 })();
 </script>
 
@@ -1258,7 +2578,7 @@ main { position: relative; }
     var b = e.target.closest('button[data-per]'); if (!b) return;
     var per = b.dataset.per;
     sw.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
-    document.querySelectorAll('.vs-wrap [data-video]').forEach(function (el) { el.textContent = el.dataset[per]; });
+    document.querySelectorAll('#compare [data-video]').forEach(function (el) { el.textContent = el.dataset[per]; });
   });
 })();
 </script>
