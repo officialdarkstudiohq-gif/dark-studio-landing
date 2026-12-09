@@ -392,8 +392,10 @@ main { position: relative; }
 .st-tile { aspect-ratio: 16 / 9; border-radius: 10px; overflow: hidden; background: rgba(255,255,255,0.05); box-shadow: inset 0 0 0 1px var(--line); display: flex; }
 .st-tile img { flex: 1 1 0; min-width: 0; width: 100%; height: 100%; object-fit: contain; display: block; }
 .st-tile img.fill { object-fit: cover; }
-.st-art.soon { grid-template-rows: 1fr; border-radius: 10px; place-items: center; background: repeating-linear-gradient(135deg, #121215 0 10px, #0e0e10 10px 20px); box-shadow: inset 0 0 0 1px var(--line); }
-.st-art.soon span { font-size: 40px; font-weight: 300; color: var(--ink-3); }
+.st-pair { display: flex; gap: 6px; }
+.st-pair .st-tile { flex: 1 1 0; min-width: 0; aspect-ratio: auto; }
+.st-tile.blank { align-items: center; justify-content: center; background: repeating-linear-gradient(135deg, #121215 0 10px, #0e0e10 10px 20px); }
+.st-tile.blank span { font-size: 14px; font-weight: 600; color: var(--ink-2); text-align: center; padding: 0 8px; }
 .st-card .pill { justify-self: start; align-self: end; }
 
 .dlogo { width: 20px; height: auto; display: block; }
@@ -731,7 +733,7 @@ main { position: relative; }
           <span class="st-num">04</span>
           <h3 class="st-name">More styles</h3>
           <p class="st-line">New styles added all the time.</p>
-          <div class="st-art soon"><span>+</span></div>
+          <div class="st-art"><div class="st-tile blank"><span>Comedy</span></div><div class="st-pair"><div class="st-tile blank"><span>Experience-Driven</span></div><div class="st-tile blank"><span>Animals</span></div></div></div>
           <span class="pill">Coming soon</span>
         </article>
       </div>
