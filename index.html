@@ -196,6 +196,45 @@ section { padding-block: 104px 0; }
 .rail-ctrl button:disabled { opacity: 0.35; cursor: default; }
 @media (prefers-reduced-motion: reduce) { .tools { scroll-behavior: auto; } }
 
+/* a button after every section */
+.next-cta { display: flex; flex-direction: column; align-items: center; gap: 12px; margin-top: 56px; }
+.next-cta .join { height: 60px; padding: 0 30px; font-size: 17px; border-radius: 16px; }
+.next-cta p { font-size: 14px; color: var(--ink-3); }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+/* price: what it costs, questions, final button */
+.plan .join { height: 60px; font-size: 17px; border-radius: 16px; }
+.price-more { max-width: 560px; margin: 64px auto 0; display: flex; flex-direction: column; gap: 56px; text-align: left; }
+.price-more .sub { font-size: 22px; text-align: center; margin-bottom: 18px; }
+.vs-switch { display: flex; width: max-content; margin: 0 auto 14px; padding: 3px; border-radius: 999px; background: rgba(255,255,255,0.06); box-shadow: inset 0 0 0 1px var(--line); }
+.vs-switch button { appearance: none; border: 0; background: none; color: var(--ink-2); font: inherit; font-size: 14px; font-weight: 500; height: 32px; padding: 0 16px; border-radius: 999px; cursor: pointer; }
+.vs-switch button[aria-pressed="true"] { background: rgba(255,255,255,0.14); color: var(--ink); }
+.vs { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 12px; }
+.vs .card { padding: 22px; display: flex; flex-direction: column; gap: 10px; }
+.vs h4 { margin: 0; font-size: 15px; font-weight: 500; color: var(--ink-2); }
+.vs-amt { display: flex; align-items: baseline; gap: 6px; }
+.vs-amt b { font-size: 34px; font-weight: 600; letter-spacing: -0.03em; line-height: 1.1; }
+.vs-amt span { font-size: 14px; color: var(--ink-3); }
+.vs-them .vs-amt b { color: var(--ink-2); }
+.vs ul { margin: 4px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 6px; font-size: 13px; }
+.vs li { display: flex; justify-content: space-between; gap: 12px; color: var(--ink-3); }
+.vs li .num { color: var(--ink-2); white-space: nowrap; }
+.vs-us { background: rgba(255,255,255,0.07); box-shadow: 0 0 0 1px var(--line-strong); }
+.vs-us h4 { color: var(--ink); }
+.vs-us p { font-size: 15px; color: var(--ink-2); }
+.price-more .vs-note { width: 100%; max-width: none; margin: 10px auto 0; text-align: center; font-size: 13px; color: var(--ink-3); }
+@media (max-width: 560px) { .vs { grid-template-columns: minmax(0, 1fr); } }
+.qs details { background: var(--raise-2); border-radius: 14px; }
+.qs details + details { margin-top: 8px; }
+.qs summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 16px 18px; font-weight: 500; font-size: 16px; }
+.qs summary::-webkit-details-marker { display: none; }
+.qs summary::after { content: '+'; font-size: 22px; line-height: 1; font-weight: 300; color: var(--ink-2); transition: transform 160ms var(--ease); }
+.qs details[open] summary::after { transform: rotate(45deg); }
+.qs details p { padding: 0 18px 16px; color: var(--ink-2); font-size: 15px; }
+.final { display: flex; flex-direction: column; gap: 14px; }
+.final .safe2 { display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 14px; color: var(--ink-2); }
+.final .join { width: 100%; height: 64px; font-size: 18px; border-radius: 16px; }
+@media (prefers-reduced-motion: reduce) { .qs summary::after { transition: none; } }
+
 /* price */
 .plans { display: grid; grid-template-columns: minmax(0, 1fr); max-width: 440px; margin: 0 auto; }
 .plan { padding: 32px; display: flex; flex-direction: column; gap: 22px; box-shadow: 0 0 0 1px var(--line-strong), 0 30px 80px rgba(0,0,0,0.5); border-radius: 24px; }
@@ -244,6 +283,7 @@ footer.site a { color: var(--ink-2); }
 .lang .mini { display: flex; align-items: center; gap: 8px; }
 .lang .dot2 { width: 26px; height: 26px; border-radius: 50%; background: var(--raise-2); display: grid; place-items: center; font-family: var(--mono); font-size: 10px; color: var(--ink); box-shadow: 0 0 0 1px var(--line); }
 .lang b { font-weight: 600; font-size: 15px; }
+@media (max-width: 560px) { .langs { grid-template-columns: repeat(2, minmax(0, 1fr)); } .lang { padding: 14px; } }
 .lang span { font-size: 13px; color: var(--ink-2); }
 
 /* render race */
@@ -354,6 +394,7 @@ main { position: relative; }
 .st-art.stack img, .st-art.three img { aspect-ratio: 16 / 9; height: auto; border-radius: 10px; }
 .st-art.three { grid-template-columns: 1fr 1fr; }
 .st-art.three img.wide { grid-column: 1 / -1; }
+.st-art img.clear { object-fit: contain; background: rgba(255,255,255,0.05); box-shadow: inset 0 0 0 1px var(--line); }
 .st-art.soon { place-items: center; background: repeating-linear-gradient(135deg, #121215 0 10px, #0e0e10 10px 20px); box-shadow: inset 0 0 0 1px var(--line); }
 .st-art.soon span { font-size: 40px; font-weight: 300; color: var(--ink-3); }
 .st-card .pill { align-self: flex-start; margin-top: auto; }
@@ -546,16 +587,16 @@ main { position: relative; }
           <div class="chan-top"><h3>Dark Mobile</h3></div>
           <div class="chan-stats num">
             <div><b>8 days</b><span>to hit YouTube's monetization requirements</span></div>
-            <div><b>6.85K</b><span>subscribers</span></div>
-            <div><b>2.9M</b><span>views across 5 videos</span></div>
+            <div><b>7.6K</b><span>subscribers</span></div>
+            <div><b>3.4M</b><span>views since the channel started</span></div>
           </div>
         </div>
         <div class="card chan">
           <div class="chan-top"><h3>Dark D4C</h3></div>
           <div class="chan-stats num">
-            <div><b>213K</b><span>views on one video, in its first month</span></div>
-            <div><b>288x</b><span>more views than the channel has subscribers</span></div>
-            <div><b>2.2K</b><span>likes on that one video</span></div>
+            <div><b>250K</b><span>views on one video</span></div>
+            <div><b>314x</b><span>more views than the channel has subscribers</span></div>
+            <div><b>2.5K</b><span>likes on that one video</span></div>
           </div>
         </div>
       </div>
@@ -567,7 +608,7 @@ main { position: relative; }
             <div class="vbody">
               <div class="vchan">Dark Mobile</div>
               <div class="vtitle">What Happened To EVERY Forgotten Mobile Game?</div>
-              <div class="vnums num"><div><b>2M</b><span>views</span></div><div><b>20K</b><span>likes</span></div><div><b>809</b><span>comments</span></div></div>
+              <div class="vnums num"><div><b>2M</b><span>views</span></div><div><b>21K</b><span>likes</span></div><div><b>809</b><span>comments</span></div></div>
               <a class="quiet vlink" href="https://www.youtube.com/watch?v=8uQRhgCuMIw">Watch on YouTube</a>
             </div>
           </article>
@@ -579,7 +620,7 @@ main { position: relative; }
             <div class="vbody">
               <div class="vchan">Dark Mobile</div>
               <div class="vtitle">What Happened To EVERY Forgotten Geometry Dash Clone?</div>
-              <div class="vnums num"><div><b>334K</b><span>views</span></div><div><b>2.7K</b><span>likes</span></div><div><b>182</b><span>comments</span></div></div>
+              <div class="vnums num"><div><b>400K</b><span>views</span></div><div><b>3K</b><span>likes</span></div><div><b>182</b><span>comments</span></div></div>
               <a class="quiet vlink" href="https://www.youtube.com/watch?v=c7HZDcVaHQ0">Watch on YouTube</a>
             </div>
           </article>
@@ -591,7 +632,7 @@ main { position: relative; }
             <div class="vbody">
               <div class="vchan">Dark Mobile</div>
               <div class="vtitle">What Happened To EVERY Forgotten Minecraft Clone?</div>
-              <div class="vnums num"><div><b>700K</b><span>views</span></div><div><b>6.3K</b><span>likes</span></div><div><b>630</b><span>comments</span></div></div>
+              <div class="vnums num"><div><b>800K</b><span>views</span></div><div><b>7.2K</b><span>likes</span></div><div><b>630</b><span>comments</span></div></div>
               <a class="quiet vlink" href="https://www.youtube.com/watch?v=JzbiWeld7zM">Watch on YouTube</a>
             </div>
           </article>
@@ -603,7 +644,7 @@ main { position: relative; }
             <div class="vbody">
               <div class="vchan">Dark D4C</div>
               <div class="vtitle">The Video Game Graphics Paradox</div>
-              <div class="vnums num"><div><b>213K</b><span>views</span></div><div><b>2.2K</b><span>likes</span></div><div><b>23:24</b><span>long</span></div></div>
+              <div class="vnums num"><div><b>250K</b><span>views</span></div><div><b>2.5K</b><span>likes</span></div><div><b>23:24</b><span>long</span></div></div>
               <a class="quiet vlink" href="https://www.youtube.com/watch?v=1QkxtCmF7wk">Watch on YouTube</a>
             </div>
           </article>
@@ -611,6 +652,10 @@ main { position: relative; }
         </div>
       </div>
 
+      <div class="next-cta">
+        <a class="join" href="https://www.skool.com/dark-academy-9467/about">Get started for $57 a month</a>
+        <p>Your first payment back within 7 days if it's not for you.</p>
+      </div>
 </section>
 
     <!-- STUDIO -->
@@ -620,13 +665,17 @@ main { position: relative; }
       </div>
       <div class="shots" style="margin-top:0">
         <figure class="card shot">
-          <img src="assets/studio-forgotten-mobile-games-2026-11-30.webp" alt="YouTube Studio insights for What Happened To EVERY Forgotten Mobile Game?, Oct 26 to Nov 30 2026: 1.8M views, 220.1K watch hours, 3K new subscribers" width="1568" height="613" loading="lazy">
-          <figcaption><b class="num">1.8M views · 20K likes · +3K subscribers</b></figcaption>
+          <img src="assets/studio-forgotten-mobile-games-2026-12-09.webp" alt="YouTube Studio insights for What Happened To EVERY Forgotten Mobile Game?, Oct 26 to Dec 9 2026: 2.0M views, 238.0K watch hours, 3.2K new subscribers" width="1568" height="608" loading="lazy">
+          <figcaption><b class="num">2.0M views · 21K likes · +3.2K subscribers</b></figcaption>
         </figure>
         <figure class="card shot">
-          <img src="assets/studio-minecraft-clones-2026-11-30.webp" alt="YouTube Studio insights for What Happened To EVERY Forgotten Minecraft Clone?, Nov 24 to Nov 30 2026: 666.3K views, 47.8K watch hours, 1K new subscribers" width="1568" height="613" loading="lazy">
-          <figcaption><b class="num">666.3K views · 6.3K likes · +1K subscribers</b></figcaption>
+          <img src="assets/studio-minecraft-clones-2026-12-09.webp" alt="YouTube Studio insights for What Happened To EVERY Forgotten Minecraft Clone?, Nov 24 to Dec 9 2026: 773.2K views, 55.7K watch hours, 1.2K new subscribers" width="1568" height="608" loading="lazy">
+          <figcaption><b class="num">773.2K views · 7.2K likes · +1.2K subscribers</b></figcaption>
         </figure>
+      </div>
+      <div class="next-cta">
+        <a class="join" href="https://www.skool.com/dark-academy-9467/about">Get started for $57 a month</a>
+        <p>Your first payment back within 7 days if it's not for you.</p>
       </div>
     </section>
 
@@ -643,6 +692,10 @@ main { position: relative; }
         <div class="card edit"><video class="autoclip" muted loop playsinline preload="none" poster="assets/poster-clip-fmg-subway-surfers.webp" aria-label="The Subway Surfers parallax scene"><source src="assets/web-clip-fmg-subway-surfers.mp4" type="video/mp4"></video></div>
         <div class="card edit"><video class="autoclip" muted loop playsinline preload="none" poster="assets/poster-clip-mascot.webp" aria-label="The mascot popping in"><source src="assets/web-clip-mascot.mp4" type="video/mp4"></video></div>
         <div class="card edit"><video class="autoclip" muted loop playsinline preload="none" poster="assets/poster-clip-graphics-paradox.webp" aria-label="An animated chart from The Video Game Graphics Paradox"><source src="assets/web-clip-graphics-paradox.mp4" type="video/mp4"></video></div>
+      </div>
+      <div class="next-cta">
+        <a class="join" href="https://www.skool.com/dark-academy-9467/about">Get started for $57 a month</a>
+        <p>Your first payment back within 7 days if it's not for you.</p>
       </div>
     </section>
 
@@ -661,21 +714,21 @@ main { position: relative; }
           <span class="st-num">01</span>
           <h3 class="st-name">Animated documentaries</h3>
           <p class="st-line">Cartoon and drama stories with high-quality animated scenes.</p>
-          <div class="st-art stack"><img src="assets/style-animated-documentaries.webp" alt="Cartoon documentaries cover" width="640" height="360" loading="lazy"><img src="assets/style-animated-stories.webp" alt="Drama documentaries cover" width="640" height="360" loading="lazy"></div>
+          <div class="st-art stack"><img class="clear" src="assets/style-cartoon.webp" alt="Cartoon style cover" width="960" height="536" loading="lazy"><img class="clear" src="assets/style-drama.webp" alt="Drama documentary style cover" width="960" height="536" loading="lazy"></div>
           <span class="pill live">Live</span>
         </article>
         <article class="st-card">
           <span class="st-num">02</span>
           <h3 class="st-name">Gaming</h3>
           <p class="st-line">Competitive, comedy, experience-driven and informational styles, to fit every gaming creator.</p>
-          <div class="st-art three"><img class="wide" src="assets/style-gta.webp" alt="GTA cover" width="640" height="360" loading="lazy"><img src="assets/style-gaming-counter-strike.webp" alt="Counter-Strike 2 cover" width="640" height="360" loading="lazy"><img src="assets/style-gaming-minecraft.webp" alt="Minecraft cover" width="640" height="360" loading="lazy"><img src="assets/style-gaming-roblox.webp" alt="Roblox cover" width="640" height="360" loading="lazy"><img src="assets/style-gaming-deadlock.webp" alt="Deadlock cover" width="640" height="360" loading="lazy"></div>
+          <div class="st-art three"><img class="wide" src="assets/style-gta.webp" alt="GTA cover" width="640" height="360" loading="lazy"><img class="clear" src="assets/style-gaming-competitive.webp" alt="Competitive gaming style cover" width="960" height="536" loading="lazy"><img class="clear" src="assets/style-gaming-info.webp" alt="Gaming info style cover" width="960" height="536" loading="lazy"></div>
           <span class="pill">Coming soon</span>
         </article>
         <article class="st-card">
           <span class="st-num">03</span>
           <h3 class="st-name">Storytelling explainers</h3>
           <p class="st-line">Take the movies, anime, shows or cartoons you love, explain them simply, and connect with your audience.</p>
-          <div class="st-art"><img src="assets/style-storytelling-explainers.webp" alt="Storytelling explainers cover" width="640" height="360" loading="lazy"></div>
+          <div class="st-art three"><img class="clear wide" src="assets/style-movies-tv.webp" alt="Movies and TV explainer style cover" width="960" height="536" loading="lazy"><img class="clear" src="assets/style-anime.webp" alt="Anime explainer style cover" width="960" height="536" loading="lazy"><img class="clear" src="assets/style-animals.webp" alt="Animals explainer style cover" width="960" height="536" loading="lazy"></div>
           <span class="pill">Coming soon</span>
         </article>
         <article class="st-card">
@@ -699,6 +752,10 @@ main { position: relative; }
           <div class="tw-arrow" aria-hidden="true"><svg class="tw-dash" viewBox="0 0 64 4" preserveAspectRatio="none"><path d="M0 2H64"/></svg></div>
           <div class="card tw-card"><div class="tw-screen tw-yt"><img class="tw-shot" src="assets/twitch-video-thumb.webp" alt="Finished YouTube video thumbnail" width="960" height="540" loading="lazy"><span class="tw-ytb"><svg width="30" height="22" viewBox="0 0 16 12" aria-hidden="true"><rect width="16" height="12" rx="3" fill="#ff0033"/><path d="M6.4 3.4l4 2.6-4 2.6z" fill="#fff"/></svg></span><span class="tw-time">18:42</span></div><div class="style-row"><span>Your video</span><span class="tw-sub">in your gaming style</span></div></div>
         </div>
+      </div>
+      <div class="next-cta">
+        <a class="join" href="https://www.skool.com/dark-academy-9467/about">Get started for $57 a month</a>
+        <p>Your first payment back within 7 days if it's not for you.</p>
       </div>
     </section>
 
@@ -726,6 +783,10 @@ main { position: relative; }
           <div class="voice" aria-hidden="true"><div class="wave" id="dubwave"></div><div class="word" id="dubword"><span>Hello</span></div></div>
         </div>
       </div>
+      <div class="next-cta">
+        <a class="join" href="https://www.skool.com/dark-academy-9467/about">Get started for $57 a month</a>
+        <p>Your first payment back within 7 days if it's not for you.</p>
+      </div>
     </section>
 
 
@@ -744,6 +805,10 @@ main { position: relative; }
             <div class="lane"><div class="lane-top"><span>Your own PC</span><span id="slowpct" class="num">0%</span></div><div class="track slow"><i id="slowbar"></i></div></div>
           </div></div>
         
+      </div>
+      <div class="next-cta">
+        <a class="join" href="https://www.skool.com/dark-academy-9467/about">Get started for $57 a month</a>
+        <p>Your first payment back within 7 days if it's not for you.</p>
       </div>
     </section>
 
@@ -771,18 +836,60 @@ main { position: relative; }
     <section id="price" class="last" aria-labelledby="price-title">
       <div class="head">
         <h2 class="title" id="price-title">Make your first video <em class="s">tonight.</em></h2>
+        <p class="lead">Dark Mobile hit YouTube's monetization requirements in 8 days and has 3.4M views, all made this way.</p>
       </div>
       <div class="plans">
         <div class="card plan">
           <h3>Dark Studio</h3>
           <div class="amount"><b class="num">$57</b><span>a month</span></div>
           <ul>
-          <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span>The app and every live style</span></li>
-          <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span>All 9 tools above</span></li>
-          <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span>Lessons and daily support from me</span></li>
-          <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span>Fast renders, off your PC</span></li>
+          <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span>Finished videos without editing them yourself</span></li>
+          <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span>Video ideas that are already working on YouTube, found for you</span></li>
+          <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span>Help from me every day, plus lessons</span></li>
+          <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span>Long videos rendered in hours, while your PC stays free</span></li>
           </ul>
-          <a class="join" href="https://www.skool.com/dark-academy-9467/about">Get started</a>
+          <a class="join" href="https://www.skool.com/dark-academy-9467/about">Get started for $57 a month</a>
+        </div>
+      </div>
+      <div class="price-more">
+        <div class="vs-wrap">
+          <h3 class="sub">What it costs</h3>
+          <div class="vs-switch" role="group" aria-label="Show costs">
+            <button type="button" data-per="video" aria-pressed="true">Per video</button>
+            <button type="button" data-per="month" aria-pressed="false">Per month</button>
+          </div>
+          <div class="vs">
+            <div class="card vs-them">
+              <h4>Hiring a team</h4>
+              <div class="vs-amt"><b class="num" data-video="$1,300+" data-month="$5,200+">$1,300+</b><span class="" data-video="a video" data-month="a month">a video</span></div>
+              <ul>
+              <li><span>Video editor</span><span class="num" data-video="$500+" data-month="$2,000+">$500+</span></li>
+              <li><span>Script writer</span><span class="num" data-video="$300+" data-month="$1,200+">$300+</span></li>
+              <li><span>Thumbnail artist</span><span class="num" data-video="$100+" data-month="$400+">$100+</span></li>
+              <li><span>Researcher</span><span class="num" data-video="$150+" data-month="$600+">$150+</span></li>
+              <li><span>Channel director</span><span class="num" data-video="$250+" data-month="$1,000+">$250+</span></li>
+              <li><span>Adobe apps</span><span class="num" data-video="$18" data-month="$70">$18</span></li>
+              </ul>
+            </div>
+            <div class="card vs-us">
+              <h4>Dark Studio</h4>
+              <div class="vs-amt"><b class="num" data-video="$14" data-month="$57">$14</b><span class="" data-video="a video" data-month="a month">a video</span></div>
+              <p class="" data-video="$57 a month. Every one of these jobs, included." data-month="Every one of these jobs, included.">$57 a month. Every one of these jobs, included.</p>
+            </div>
+          </div>
+          <p class="vs-note" data-video="Per video, making four a month. Adobe apps are Premiere Pro, After Effects and Audition." data-month="Making four videos a month. Adobe apps are Premiere Pro, After Effects and Audition.">Per video, making four a month. Adobe apps are Premiere Pro, After Effects and Audition.</p>
+        </div>
+        <div class="qs">
+          <h3 class="sub">Questions</h3>
+          <details open><summary>Is it worth it?</summary><p>Our own channel hit YouTube's monetization requirements in 8 days making videos this way.</p></details>
+          <details><summary>Can I get my money back?</summary><p>Yes. Your first payment back within 7 days if it's not for you.</p></details>
+          <details><summary>What if I forget to cancel?</summary><p>Cancel anytime from your Skool account. No contract and no fee to leave.</p></details>
+          <details><summary>Do I need to know how to edit?</summary><p>No. Dark Studio plans, writes, voices and edits the video. You approve each step.</p></details>
+          <details><summary>What else do I need?</summary><p>A Claude plan. Dark Studio runs on the one you already pay for.</p></details>
+        </div>
+        <div class="final">
+          <p class="safe2"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg>Your first payment back within 7 days if it's not for you</p>
+          <a class="join" href="https://www.skool.com/dark-academy-9467/about">Get started for $57 a month</a>
         </div>
       </div>
       <p class="lockline lock-small"><svg class="lk" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Join now to lock in today's price. It goes up as more creators join.<svg class="lk" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></p>
@@ -1093,6 +1200,17 @@ main { position: relative; }
     cur.className = 'out' + (cur.classList.contains('nodots') ? ' nodots' : '');
     setTimeout(function () { cur.textContent = words[i]; cur.style.transition = 'none'; cur.className = 'in' + (last ? ' nodots' : ''); void cur.offsetWidth; cur.style.transition = ''; cur.className = last ? 'nodots' : ''; }, 300);
   }, 1700);
+})();
+</script>
+<script>
+(function () {
+  var sw = document.querySelector('.vs-switch'); if (!sw) return;
+  sw.addEventListener('click', function (e) {
+    var b = e.target.closest('button[data-per]'); if (!b) return;
+    var per = b.dataset.per;
+    sw.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+    document.querySelectorAll('.vs-wrap [data-video]').forEach(function (el) { el.textContent = el.dataset[per]; });
+  });
 })();
 </script>
 </body>
