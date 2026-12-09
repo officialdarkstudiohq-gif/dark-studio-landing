@@ -298,6 +298,24 @@ footer.site a { color: var(--ink-2); }
 .track i { display: block; height: 100%; width: 0; border-radius: 99px; background: linear-gradient(90deg, #8e8e96, #30d158); }
 .track.slow i { background: linear-gradient(90deg, #ff453a, #6b6b72); }
 .tile.wide { grid-column: span 2; }
+.nx { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.nx-card { padding: 24px; display: grid; grid-row: span 3; grid-template-rows: subgrid; row-gap: 8px; }
+.nx-card h3 { margin: 0; font-size: 19px; line-height: 1.25; letter-spacing: -0.01em; }
+.nx-card > p { margin: 0; font-size: 14px; color: var(--ink-2); }
+.nx-vis { position: relative; margin-top: 14px; min-height: 250px; padding: 16px; border-radius: 14px; background: rgba(255,255,255,0.03); box-shadow: inset 0 0 0 1px var(--line); display: flex; flex-direction: column; justify-content: center; gap: 12px; }
+.nx-vis.dubstage { overflow: visible; }
+.nx-vis .race { margin: 0; }
+.nx-vis .hub { margin: 0; }
+.nx-vis .langs { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+.nx-vis .lang { padding: 8px; border-radius: 12px; }
+.nx-vis .lang .mini { gap: 6px; }
+.nx-vis .lang .dot2 { width: 22px; height: 22px; font-size: 9px; flex: none; }
+.nx-vis .lang b { font-size: 13px; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.nx-vis .tw-card { width: 100%; }
+.nx-vis > .pill { position: absolute; top: 10px; right: 10px; z-index: 2; }
+.nx-cut { display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 12px; color: var(--ink-3); }
+.nx-cut img { width: 22px; height: 22px; }
+@media (max-width: 900px) { .nx { grid-template-columns: minmax(0, 1fr); } .nx-vis { min-height: 0; } }
 @media (max-width: 640px) { .tile.wide { grid-column: auto; } }
 
 button.tool { font: inherit; color: inherit; text-align: left; border: 0; cursor: pointer; transition: transform 160ms var(--ease), box-shadow 160ms var(--ease); }
@@ -769,20 +787,6 @@ main { position: relative; }
           <span class="pill live">Live</span>
         </article>
       </div>
-      <div class="head tw-head">
-        <h3 class="tw-title">Stream on Twitch? <em class="s">Turn it into YouTube videos.</em></h3>
-        <p class="lead">Coming soon: connect your Twitch channel and Dark Studio cuts your streams into finished YouTube videos in your gaming style.</p>
-      </div>
-      <div class="twband">
-        <div class="tw-top"><div class="tw-name"><svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><path fill="#9146FF" d="M11.571 4.714h1.715v5.143H11.57zm4.715 0H18v5.143h-1.714zM6 0L1.714 4.286v15.428h5.143V24l4.286-4.286h3.428L22.286 12V0zm14.571 11.143l-3.428 3.428h-3.429l-3 3v-3H6.857V1.714h13.714Z"/></svg><b>How it will work</b></div><span class="pill">Coming soon</span></div>
-        <div class="tw-flow">
-          <div class="card tw-card"><div class="tw-screen"><img class="tw-shot" src="assets/twitch-streamer.webp" alt="A streamer playing live" width="960" height="540" loading="lazy"><span class="tw-live">LIVE</span></div><div class="style-row"><span>Your stream</span><span class="tw-sub">hours of gameplay</span></div></div>
-          <div class="tw-arrow" aria-hidden="true"><svg class="tw-dash" viewBox="0 0 64 4" preserveAspectRatio="none"><path d="M0 2H64"/></svg></div>
-          <div class="tw-mid"><span class="tw-ds"><img src="assets/logo-3d-cut.webp" alt="Dark Studio" width="240" height="238"></span><span class="tw-sub">Dark Studio</span></div>
-          <div class="tw-arrow" aria-hidden="true"><svg class="tw-dash" viewBox="0 0 64 4" preserveAspectRatio="none"><path d="M0 2H64"/></svg></div>
-          <div class="card tw-card"><div class="tw-screen tw-yt"><img class="tw-shot" src="assets/twitch-video-thumb.webp" alt="Finished YouTube video thumbnail" width="960" height="540" loading="lazy"><span class="tw-ytb"><svg width="30" height="22" viewBox="0 0 16 12" aria-hidden="true"><rect width="16" height="12" rx="3" fill="#ff0033"/><path d="M6.4 3.4l4 2.6-4 2.6z" fill="#fff"/></svg></span><span class="tw-time">18:42</span></div><div class="style-row"><span>Your video</span><span class="tw-sub">in your gaming style</span></div></div>
-        </div>
-      </div>
       <div class="next-cta">
         <a class="join" href="https://www.skool.com/dark-academy-9467/about">Get started for $57 a month</a>
         <p>Your first payment back within 7 days if it's not for you.</p>
@@ -790,13 +794,33 @@ main { position: relative; }
     </section>
 
 
-    <!-- LANGUAGES -->
-    <section aria-labelledby="dub-title">
+
+
+
+    <!-- DIFFERENT -->
+    <section id="different" aria-labelledby="diff-title">
       <div class="head">
-        <h2 class="title" id="dub-title">One channel. <em class="s">Any language.</em></h2>
-        <p class="lead">Reupload the videos you already made, in new languages. Each one reaches viewers who never would have found it in English, and can earn up to 6x the revenue.</p>
+        <h2 class="title" id="diff-title">What nobody else <em class="s">does.</em></h2>
+        <p class="lead">Faster renders, every language and your Twitch streams, all in one app.</p>
       </div>
-      <div class="dubstage" id="dubstage">
+      <div class="nx">
+        <div class="card nx-card" id="racecard">
+          <h3>A 45-minute video, rendered in under 2 hours</h3>
+          <p>Not on your PC. Keep working while it renders.</p>
+          <div class="nx-vis">
+          <div class="race" aria-label="Render race: Dark Studio finishes while your own PC is still rendering">
+            <div class="lane"><div class="lane-top"><b>Dark Studio</b><span id="fastpct" class="num">0%</span></div><div class="track"><i id="fastbar"></i></div></div>
+            <div class="lane"><div class="lane-top"><span>Your own PC</span><span id="slowpct" class="num">0%</span></div><div class="track slow"><i id="slowbar"></i></div></div>
+          </div>
+          </div>
+        </div>
+        <div class="card nx-card">
+          <h3>One channel. Any language.</h3>
+          <p>Reupload your videos in new languages and earn up to 6x the revenue.</p>
+          <div class="nx-vis dubstage" id="dubstage">
+        <div class="hub">
+          <div class="voice" aria-hidden="true"><div class="wave" id="dubwave"></div><div class="word" id="dubword"><span>Hello</span></div></div>
+        </div>
         <div class="langs">
           <div class="lang"><div class="mini"><span class="dot2">ES</span><b>Spanish</b></div></div>
           <div class="lang"><div class="mini"><span class="dot2">PT</span><b>Portuguese</b></div></div>
@@ -805,36 +829,18 @@ main { position: relative; }
           <div class="lang"><div class="mini"><span class="dot2">HI</span><b>Hindi</b></div></div>
           <div class="lang"><div class="mini"><span class="dot2">JA</span><b>Japanese</b></div></div>
         </div>
-        <svg class="links-svg" viewBox="0 0 1000 90" preserveAspectRatio="none" aria-hidden="true">
-          <path d="M83 0 C83 50 500 40 500 90"/><path d="M250 0 C250 50 500 40 500 90"/><path d="M417 0 C417 50 500 40 500 90"/>
-          <path d="M583 0 C583 50 500 40 500 90"/><path d="M750 0 C750 50 500 40 500 90"/><path d="M917 0 C917 50 500 40 500 90"/>
-        </svg>
-        <div class="hub">
-          <div class="voice" aria-hidden="true"><div class="wave" id="dubwave"></div><div class="word" id="dubword"><span>Hello</span></div></div>
+          </div>
         </div>
-      </div>
-      <div class="next-cta">
-        <a class="join" href="https://www.skool.com/dark-academy-9467/about">Get started for $57 a month</a>
-        <p>Your first payment back within 7 days if it's not for you.</p>
-      </div>
-    </section>
-
-
-
-    <!-- DIFFERENT -->
-    <section id="different" aria-labelledby="diff-title">
-      <div class="head">
-        <h2 class="title" id="diff-title">What nobody else <em class="s">does.</em></h2>
-        <p class="lead">On a home PC, rendering a long video can take hours, even days. Our render setup finishes yours in a fraction of the time, and your PC stays free.</p>
-      </div>
-      <div class="tiles">
-        
-        <div class="card tile wide" id="racecard"><h3>A 45-minute video, rendered in under 2 hours</h3><p>Not on your PC. Keep working while it renders.</p>
-          <div class="race" aria-label="Render race: Dark Studio finishes while your own PC is still rendering">
-            <div class="lane"><div class="lane-top"><b>Dark Studio</b><span id="fastpct" class="num">0%</span></div><div class="track"><i id="fastbar"></i></div></div>
-            <div class="lane"><div class="lane-top"><span>Your own PC</span><span id="slowpct" class="num">0%</span></div><div class="track slow"><i id="slowbar"></i></div></div>
-          </div></div>
-        
+        <div class="card nx-card">
+          <h3>Your Twitch streams, as YouTube videos</h3>
+          <p>Dark Studio cuts your streams into finished videos in your gaming style.</p>
+          <div class="nx-vis">
+            <span class="pill">Coming soon</span>
+            <div class="card tw-card"><div class="tw-screen"><img class="tw-shot" src="assets/twitch-streamer.webp" alt="A streamer playing live" width="960" height="540" loading="lazy"><span class="tw-live">LIVE</span></div></div>
+            <div class="nx-cut"><img src="assets/logo-3d-cut.webp" alt="" width="240" height="238">Dark Studio cuts it</div>
+            <div class="card tw-card"><div class="tw-screen tw-yt"><img class="tw-shot" src="assets/twitch-video-thumb.webp" alt="Finished YouTube video thumbnail" width="960" height="540" loading="lazy"><span class="tw-ytb"><svg width="30" height="22" viewBox="0 0 16 12" aria-hidden="true"><rect width="16" height="12" rx="3" fill="#ff0033"/><path d="M6.4 3.4l4 2.6-4 2.6z" fill="#fff"/></svg></span><span class="tw-time">18:42</span></div></div>
+          </div>
+        </div>
       </div>
       <div class="next-cta">
         <a class="join" href="https://www.skool.com/dark-academy-9467/about">Get started for $57 a month</a>
