@@ -394,6 +394,7 @@ main { position: relative; }
 .st-art.stack img, .st-art.three img { aspect-ratio: 16 / 9; height: auto; border-radius: 10px; }
 .st-art.three { grid-template-columns: 1fr 1fr; }
 .st-art.three img.wide { grid-column: 1 / -1; }
+.st-art img.clear { object-fit: contain; background: rgba(255,255,255,0.05); box-shadow: inset 0 0 0 1px var(--line); }
 .st-art.soon { place-items: center; background: repeating-linear-gradient(135deg, #121215 0 10px, #0e0e10 10px 20px); box-shadow: inset 0 0 0 1px var(--line); }
 .st-art.soon span { font-size: 40px; font-weight: 300; color: var(--ink-3); }
 .st-card .pill { align-self: flex-start; margin-top: auto; }
@@ -713,21 +714,21 @@ main { position: relative; }
           <span class="st-num">01</span>
           <h3 class="st-name">Animated documentaries</h3>
           <p class="st-line">Cartoon and drama stories with high-quality animated scenes.</p>
-          <div class="st-art stack"><img src="assets/style-animated-documentaries.webp" alt="Cartoon documentaries cover" width="640" height="360" loading="lazy"><img src="assets/style-animated-stories.webp" alt="Drama documentaries cover" width="640" height="360" loading="lazy"></div>
+          <div class="st-art stack"><img class="clear" src="assets/style-cartoon.webp" alt="Cartoon style cover" width="960" height="536" loading="lazy"><img class="clear" src="assets/style-drama.webp" alt="Drama documentary style cover" width="960" height="536" loading="lazy"></div>
           <span class="pill live">Live</span>
         </article>
         <article class="st-card">
           <span class="st-num">02</span>
           <h3 class="st-name">Gaming</h3>
           <p class="st-line">Competitive, comedy, experience-driven and informational styles, to fit every gaming creator.</p>
-          <div class="st-art three"><img class="wide" src="assets/style-gta.webp" alt="GTA cover" width="640" height="360" loading="lazy"><img src="assets/style-gaming-counter-strike.webp" alt="Counter-Strike 2 cover" width="640" height="360" loading="lazy"><img src="assets/style-gaming-minecraft.webp" alt="Minecraft cover" width="640" height="360" loading="lazy"><img src="assets/style-gaming-roblox.webp" alt="Roblox cover" width="640" height="360" loading="lazy"><img src="assets/style-gaming-deadlock.webp" alt="Deadlock cover" width="640" height="360" loading="lazy"></div>
+          <div class="st-art three"><img class="wide" src="assets/style-gta.webp" alt="GTA cover" width="640" height="360" loading="lazy"><img class="clear" src="assets/style-gaming-competitive.webp" alt="Competitive gaming style cover" width="960" height="536" loading="lazy"><img class="clear" src="assets/style-gaming-info.webp" alt="Gaming info style cover" width="960" height="536" loading="lazy"></div>
           <span class="pill">Coming soon</span>
         </article>
         <article class="st-card">
           <span class="st-num">03</span>
           <h3 class="st-name">Storytelling explainers</h3>
           <p class="st-line">Take the movies, anime, shows or cartoons you love, explain them simply, and connect with your audience.</p>
-          <div class="st-art"><img src="assets/style-storytelling-explainers.webp" alt="Storytelling explainers cover" width="640" height="360" loading="lazy"></div>
+          <div class="st-art three"><img class="clear wide" src="assets/style-movies-tv.webp" alt="Movies and TV explainer style cover" width="960" height="536" loading="lazy"><img class="clear" src="assets/style-anime.webp" alt="Anime explainer style cover" width="960" height="536" loading="lazy"><img class="clear" src="assets/style-animals.webp" alt="Animals explainer style cover" width="960" height="536" loading="lazy"></div>
           <span class="pill">Coming soon</span>
         </article>
         <article class="st-card">
