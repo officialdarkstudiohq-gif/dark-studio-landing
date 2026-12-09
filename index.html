@@ -283,6 +283,7 @@ footer.site a { color: var(--ink-2); }
 .lang .mini { display: flex; align-items: center; gap: 8px; }
 .lang .dot2 { width: 26px; height: 26px; border-radius: 50%; background: var(--raise-2); display: grid; place-items: center; font-family: var(--mono); font-size: 10px; color: var(--ink); box-shadow: 0 0 0 1px var(--line); }
 .lang b { font-weight: 600; font-size: 15px; }
+@media (max-width: 560px) { .langs { grid-template-columns: repeat(2, minmax(0, 1fr)); } .lang { padding: 14px; } }
 .lang span { font-size: 13px; color: var(--ink-2); }
 
 /* render race */
