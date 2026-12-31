@@ -122,8 +122,12 @@ section { padding-block: 104px 0; }
 
 /* results: videos with comments under each */
 .videos { margin-top: 20px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; align-items: stretch; }
-@media (max-width: 1000px) { .videos { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 560px) { .videos { grid-template-columns: 1fr; } }
+.videos.three { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 14px; }
+@media (max-width: 1000px) { .videos { grid-template-columns: repeat(2, minmax(0, 1fr)); } .videos.three { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .videos, .videos.three { grid-template-columns: 1fr; } }
+.proof-subhead { margin-top: 32px; display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 16px; }
+.proof-subhead h3 { font-size: 20px; font-weight: 600; letter-spacing: -0.02em; }
+.proof-subhead p { font-size: 14px; color: var(--ink-2); }
 .vcol { display: grid; grid-row: span 2; grid-template-rows: subgrid; gap: 12px; }
 .vcol > * { margin: 0; }
 .vcard { overflow: hidden; display: flex; flex-direction: column; }
@@ -1889,6 +1893,41 @@ main { position: relative; }
         </div>
       </div>
 
+      <div class="proof-subhead">
+        <h3>Built with our system across other niches</h3>
+        <p class="num">4.0M+ views from just 24 uploads across Superheroes, Movies &amp; TV, and Sci-Fi</p>
+      </div>
+
+      <div class="videos three">
+        <article class="card vcard">
+          <img src="assets/thumb-caped-critic-superhero-clones.webp" alt="Thumbnail: Superhero Clones That Became More Successful" width="640" height="360" loading="lazy">
+          <div class="vbody">
+            <div class="vchan"><img src="assets/channel-caped-critic.webp" alt="" width="40" height="40">Caped Critic · Superheroes</div>
+            <div class="vtitle">Superhero Clones That Became More Successful</div>
+            <div class="vnums num"><div><b>1.38M</b><span>channel views</span></div><div><b>854K</b><span>top video</span></div><div><b>6</b><span>videos</span></div></div>
+            <a class="quiet vlink" href="https://www.youtube.com/watch?v=F8lLYtHX4I4" target="_blank" rel="noopener">Watch on YouTube</a>
+          </div>
+        </article>
+        <article class="card vcard">
+          <img src="assets/thumb-nitpick-tv-squid-game.webp" alt="Thumbnail: Why Squid Game Makes No Sense" width="640" height="360" loading="lazy">
+          <div class="vbody">
+            <div class="vchan"><img src="assets/channel-nitpick-tv.webp" alt="" width="40" height="40">Nitpick TV · Movies &amp; TV</div>
+            <div class="vtitle">Why Squid Game Makes No Sense</div>
+            <div class="vnums num"><div><b>1.66M</b><span>channel views</span></div><div><b>493K</b><span>top video</span></div><div><b>11</b><span>videos</span></div></div>
+            <a class="quiet vlink" href="https://www.youtube.com/watch?v=m5PRE3ANvYg" target="_blank" rel="noopener">Watch on YouTube</a>
+          </div>
+        </article>
+        <article class="card vcard">
+          <img src="assets/thumb-curious-kaiju-godzilla.webp" alt="Thumbnail: The Most Terrifying Depictions Of Godzilla" width="640" height="360" loading="lazy">
+          <div class="vbody">
+            <div class="vchan"><img src="assets/channel-curious-kaiju.webp" alt="" width="40" height="40">Curious Kaiju · Sci-Fi &amp; Monsters</div>
+            <div class="vtitle">The Most Terrifying Depictions Of Godzilla</div>
+            <div class="vnums num"><div><b>992K</b><span>channel views</span></div><div><b>260K</b><span>top video</span></div><div><b>7</b><span>videos</span></div></div>
+            <a class="quiet vlink" href="https://www.youtube.com/watch?v=ywgK4zvcMkM" target="_blank" rel="noopener">Watch on YouTube</a>
+          </div>
+        </article>
+      </div>
+
 </section>
 
     <!-- STUDIO -->
@@ -2319,7 +2358,7 @@ main { position: relative; }
         <a href="https://app.getdarkstudio.com/cookies">Cookie Notice</a>
       </nav>
     </div>
-    <p class="foot-legal">Dark Studio is an independent product, not affiliated with or endorsed by YouTube, Google, OpenAI or Anthropic. Results shown are the owner's own channels; what members get depends on their own work. 18 and over.</p>
+    <p class="foot-legal">Dark Studio is an independent product, not affiliated with or endorsed by YouTube, Google, OpenAI or Anthropic. Results shown are channels built with the owner's system; what members get depends on their own work. 18 and over.</p>
   </div>
 </footer>
 
